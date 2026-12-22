@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en" data-type="software" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050607">
+  <link rel="canonical" href="https://wubing2023.github.io/">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Bin Wu · AI for Biology</title>
+  <meta name="description" content="Bin Wu works on AI for biology. His research spans gene regulation, virtual cells and treatment response.">
+  <meta property="og:title" content="Bin Wu">
+  <meta property="og:description" content="I’m looking for a mathematical language to describe how life changes. I study how cells respond to changes in gene activity and to drugs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wubing2023.github.io/">
+  <meta property="og:image" content="https://wubing2023.github.io/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bin Wu · AI for Biology — a virtual cell drawn in silver particles">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/fold.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if(localStorage.getItem('bw:lab-theme')==='light') document.documentElement.dataset.theme='light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/folio.css">
+  <link rel="stylesheet" href="assets/honors.css">
+  <script defer src="assets/network.js"></script>
+  <script defer src="assets/folio.js"></script>
+  <script defer src="assets/evidence.js"></script>
+  <script defer src="assets/specimens.js"></script>
+  <script defer src="assets/volumes.js"></script>
+  <script defer src="assets/notation.js"></script>
+  <script defer src="assets/field.js"></script>
+  <script defer src="assets/notebook.js"></script>
+  <script defer src="assets/margins.js"></script>
+  <script defer src="assets/projects.js"></script>
+  <script defer src="assets/honors.js"></script>
+  <script defer src="assets/contact.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M1 12h22M12 1v22"/></symbol>
+    <symbol id="times" viewBox="0 0 24 24"><path d="m3 3 18 18M21 3 3 21"/></symbol>
+  </svg>
+
+  <a class="skip" href="#work" data-zh="跳到研究方向">Skip to research</a>
+  <header class="mast">
+    <a class="brand" href="#top" aria-label="Bin Wu · Home" data-label="Bin Wu · 首页">
+      <svg class="fold" aria-hidden="true" viewBox="0 0 46 40" fill="currentColor">
+        <path class="initial" id="wu-pen" d="M1.55 5.85C4.85 5.85 6.9 10.45 8.55 14.9 10.1 19.1 11.6 23.75 13 27.3 13.9 29.6 14.7 31.25 15.25 31.7 15.6 32 15.95 32 16.3 31.7 17.15 31 18.45 28.4 19.5 25.6 21.45 20.4 23.1 14.9 25.05 10.95 26.5 8.1 27.95 6.52 29.6 6.04 30.2 5.87 30.85 5.8 31.45 5.85L31.45 7.35C31 7.35 30.48 7.42 30.05 7.56 28.9 7.93 27.85 9.42 26.65 11.85 24.8 15.6 23.1 21.25 21.2 26.25 19.85 29.8 18.6 32.5 17.3 33.55 16.45 34.25 15.25 34.3 14.3 33.55 13.25 32.7 12.2 30.65 11.24 28.15 10.05 25.05 8.45 20.4 6.92 15.95 5.45 11.7 3.75 7.5 1.55 7.5Z M1.55 5.85C7.35 5.85 10.2 10.3 12.5 16 13.65 18.85 14.5 22.2 15.55 24.22 16.45 25.8 17.3 26.85 18.4 26.85 19 26.85 19.35 26.35 19.6 25.6 19.75 25.15 20 24.6 20.3 23.8L21.75 24.25C21.4 25.15 21.15 25.85 20.95 26.35 20.25 28.1 19.45 28.9 18.15 28.9 16.6 28.9 15.3 27.95 14.05 25.6 13.15 23.35 12.05 20.2 10.85 17.15 8.7 11.7 6 7.5 1.55 7.5Z"/>
+        <use class="twin" href="#wu-pen" x="12.8"/>
+        <path class="core" opacity="0" d="M22.55 27.75C19.775 28.15 17.488 27.913 15.844 27.063 14.2 26.212 13.2 24.75 13 22.7 12.767 20.933 13.467 19.106 14.719 17.443 15.97 15.78 17.774 14.281 19.748 13.174 21.722 12.067 23.867 11.35 25.8 11.25 29.767 11.1 31.994 12.728 32.78 15.017 33.565 17.306 32.907 20.256 31.104 22.75 29.3 25.244 26.35 27.283 22.55 27.75L22.45 26C24.967 25.7 27.278 24.111 28.876 22.15 30.474 20.189 31.359 17.856 31.024 16.067 30.689 14.278 29.133 13.033 25.85 13.25 23.9 13.417 22.1 14.072 20.559 15.022 19.019 15.972 17.737 17.217 16.824 18.561 15.911 19.906 15.367 21.35 15.3 22.7 15.25 24.45 16.175 25.387 17.544 25.831 18.912 26.275 20.725 26.225 22.45 26Z"/>
+        <g class="pairs" stroke="currentColor" stroke-width="1.14" opacity="0"></g>
+        <g class="rim" opacity="0">
+          <path d="M9 21.1Q13 10.4 25 9M21 30.8Q33.6 29.8 36 17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".73"/>
+          <circle cx="12" cy="26" r="1.28"/>
+          <circle cx="33.4" cy="10.6" r="1.32"/>
+        </g>
+        <circle class="bead" cx="0" cy="0" r="1" opacity="0"/>
+      </svg>
+      <span><b data-zh="AI 与生物学">AI for Biology</b><b>Bin Wu</b></span>
+    </a>
+    <div class="actions">
+      <button type="button" class="more-bio text-link" aria-haspopup="dialog" aria-controls="bio-long" data-zh="简介">About</button>
+      <a class="git text-link" href="https://github.com/WUBING2023" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+      <button type="button" id="show-index" aria-haspopup="dialog" aria-controls="menu"><span data-zh="目录">Index</span><i aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <dialog id="menu" class="sheet" aria-label="Index" data-label="页面目录">
+    <div class="rail">
+      <div class="rail-head"><span>Bin Wu</span><button class="exit" type="button" aria-label="Close index" data-label="关掉目录" autofocus><svg class="icon" aria-hidden="true"><use href="#times"/></svg></button></div>
+      <nav id="menu-links" aria-label="Sections" data-label="章节">
+        <a href="#work"><span data-zh="研究方向">Research</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#cells"><span data-zh="虚拟细胞">Virtual cells</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#genes"><span data-zh="基因扰动">Gene perturbation</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#disease"><span data-zh="疾病模型">Disease models</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#projects"><span data-zh="项目">Projects</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#open-source"><span data-zh="开源">Open source</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#about"><span data-zh="经历">Experience</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#honors"><span data-zh="荣誉">Honors</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#contact"><span data-zh="联系我">Contact</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+      </nav>
+      <div class="rail-base">
+        <a href="https://github.com/WUBING2023" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        <button id="language" type="button" data-zh="English">中文</button>
+        <button id="theme" type="button" aria-label="Use light mode" data-label="切换配色"><i></i><span>Light</span></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="bio-long" class="sheet" aria-labelledby="bio-title">
+    <div class="rail">
+      <div class="rail-head"><span data-zh="简介">About</span><button class="exit" type="button" aria-label="Close biography" data-label="关闭简介" autofocus><svg class="icon" aria-hidden="true"><use href="#times"/></svg></button></div>
+      <article>
+        <h2 id="bio-title" lang="en">Bin Wu</h2>
+            <p><span data-zh="我在吉林大学读人工智能，也是 ">I study AI at Jilin University. I’m co-founder and CTO of </span><a href="#projects">VERA-AI</a><span data-zh=" 的联合创始人兼 CTO，带队开发虚拟细胞模型和医疗科研软件。">, where I lead development of virtual cell models and software for clinical research.</span></p>
+            <p data-zh="我想找到一种数学语言，写清生命如何变化。我用虚拟细胞研究基因和药物如何影响细胞，也研究治疗前的肿瘤基因表达与免疫治疗应答有什么关系。">I’m looking for a mathematical language to describe how life changes. I model how cells respond to genetic changes and drugs. I also study what a tumor’s gene expression before treatment can tell us about the response to immunotherapy.</p>
+            <p><span data-zh="我发起并开发了 ">I created </span><a href="#open-source">PaperSpine</a><span data-zh="，一款面向 AI for Science 的开源科研 Skill。它帮助研究者设计研究方案、分析数据并验证结果。">, an open-source AI for Science Skill that helps researchers design studies, analyze data and validate their findings.</span></p>
+      </article>
+      <div class="rail-base">
+        <a href="#about"><span data-zh="经历">Experience</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <a href="#honors"><span data-zh="荣誉">Honors</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <a href="#contact"><span data-zh="联系我">Contact</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-label="Virtual cell and DNA in 3D" data-label="虚拟细胞和 DNA 三维模型">
+    <div class="viewer-top">
+      <div role="group" aria-label="Choose a model" data-label="切换模型">
+        <button type="button" data-object="cell" aria-pressed="true" data-zh="虚拟细胞">Virtual cell</button>
+        <button type="button" data-object="helix" aria-pressed="false" data-zh="DNA 双螺旋">DNA double helix</button>
+      </div>
+      <button type="button" class="exit" aria-label="Back to research" data-label="返回研究正文" autofocus><svg class="icon" aria-hidden="true"><use href="#times"/></svg></button>
+    </div>
+    <div class="viewer-stage"></div>
+  </dialog>
+  <main id="top">
+    <div id="research">
+      <div id="visual">
+        <div id="mount">
+          <canvas id="plate" aria-hidden="true"></canvas>
+          <canvas id="rna" aria-hidden="true"></canvas>
+        </div>
+        <canvas aria-hidden="true" id="air"></canvas>
+        <button id="factor" type="button" aria-hidden="true" tabindex="-1" title="Drag to the membrane" hidden></button>
+      </div>
+      <section class="hero" id="home" aria-labelledby="name" data-enter>
+        <div class="wrap">
+          <div class="opening">
+            <h1 id="name" aria-label="Bin Wu" lang="en">B<span id="letter">i</span>n Wu</h1>
+            <button id="seed" type="button" aria-label="Drag the dot to the cell to send a cytokine signal" data-label="拖动圆点到细胞，传递细胞因子信号" aria-controls="plate rna"></button>
+            <p class="thesis"><span data-zh="我想找到一种数学语言，">I’m looking for a mathematical language</span><br><span data-zh="写清">to describe </span><em data-zh="生命如何变化。">how life changes.</em></p>
+          </div>
+          <div class="hero-base">
+            <a class="next" href="#work"><i><svg class="icon" aria-hidden="true"><use href="#down"/></svg></i><span data-zh="研究方向">Explore research</span></a>
+            <button id="send" type="button" aria-controls="plate rna" aria-pressed="false">
+              <i class="signal-type" aria-hidden="true"><svg class="signal-wave" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12H9C13 12 14 10 16 7Q18-1 20 12T24 13Q27 8 29 11T35 12H43"/></svg><b class="bits">01</b><b class="bases">ACTG</b></i>
+              <span data-zh="传递信号">Send a signal</span><span data-zh="恢复细胞" hidden>Reset cell</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div id="frame-slot" class="frame"><button id="end-frame" type="button" aria-controls="cell-view" aria-label="Switch between cell and neural network, or drag horizontally. Select a gene to see its predicted change." data-label="点按或横向拖动切换细胞和神经网络，点选基因查看预测变化。"></button></div>
+          <div id="model-text">
+            <div id="question">
+              <p class="small-head" data-zh="研究方向">Research</p>
+              <h2 id="work-title"><span data-zh="要预测细胞的变化，">What does a model</span> <em data-zh="模型需要知道什么？">need to know</em><span data-zh=""> about a cell?</span></h2>
+              <p><span data-zh="我带队开发">I lead a team building </span><a class="in-text" href="#cells" data-zh="虚拟细胞">virtual cells</a><span data-zh="。我想在实验前就知道，改变一个">. We predict how gene expression changes when we </span><a class="in-text" href="#genes" data-zh="基因">alter a gene</a><span data-zh="或加入一种药物，哪些基因的表达会上升或下降。"> or add a drug.</span></p>
+              <p data-zh="我把一部分实验留到最后，专门检验预测。如果更简单的模型预测得更准，我就选它。">I test our predictions on experiments the model hasn’t seen. If a simpler model does better, I use it.</p>
+              <div class="work-actions"><button class="inspect text-link" type="button" id="inspect-model" aria-expanded="false" aria-controls="model-demo"><span data-zh="调节信号">Adjust the signal</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+                <a class="to-results" href="#cells"><span data-zh="查看结果">See results</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+            </div>
+            <div class="model-demo" id="model-demo" hidden>
+              <div class="demo-top"><span data-zh="神经网络示例">Neural network example</span><button class="exit" id="close-model" aria-label="Close example" data-label="收起示例" type="button"><svg class="icon" aria-hidden="true"><use href="#times"/></svg></button></div>
+              <h3 data-zh="同一个信号，三个基因会怎样变化？">How does each gene respond?</h3>
+              <div class="model-row">
+                <label for="drive" data-zh="细胞因子信号">Cytokine signal</label>
+                <input type="range" min="0" max="100" step="1" value="70" id="drive" aria-describedby="model-note">
+                <output for="drive" id="amplitude">0.70</output>
+              </div>
+              <div class="parameters" aria-label="Change in expression" data-label="表达量的变化">
+                <button type="button" data-gene="0" aria-pressed="false" aria-controls="calculation plate">
+                  <span data-zh="基因 1">Gene 1</span><strong></strong>
+                  <svg viewBox="0 0 140 58" aria-hidden="true"><path class="zero" d="M2 29H138"/><path class="response"/><circle r="3.8"/></svg>
+                </button>
+                <button type="button" data-gene="1" aria-pressed="true" aria-controls="calculation plate">
+                  <span data-zh="基因 2">Gene 2</span><strong></strong>
+                  <svg viewBox="0 0 140 58" aria-hidden="true"><path class="zero" d="M2 29H138"/><path class="response"/><circle r="3.8"/></svg>
+                </button>
+                <button type="button" data-gene="2" aria-pressed="false" aria-controls="calculation plate">
+                  <span data-zh="基因 3">Gene 3</span><strong></strong>
+                  <svg viewBox="0 0 140 58" aria-hidden="true"><path class="zero" d="M2 29H138"/><path class="response"/><circle r="3.8"/></svg>
+                </button>
+              </div>
+              <output id="calculation" for="drive"></output>
+              <p id="model-note" data-zh="细胞初始状态固定为 0.40。高亮路径的贡献相加，得到预测的表达量变化 Δx。">The highlighted paths predict the change in expression, Δx. The initial cell state is 0.40.</p>
+              <div id="sign-change" hidden><span data-zh="看看响应在哪里变号">Find the sign change</span>
+                <button type="button" data-signal="8">0.08 ↑</button>
+                <button type="button" data-signal="9">0.09 ↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="cell-control">
+            <button type="button" data-cell-view="0" data-zh="细胞结构">Cell structure</button>
+            <input id="cell-view" type="range" min="0" max="100" value="100" aria-label="Cell structure to neural network" data-label="从细胞结构到神经网络">
+            <button type="button" data-cell-view="100" data-zh="神经网络示例">Neural network demo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="studies">
+      <div id="volumes">
+        <div class="volume-rail">
+          <div id="turntable">
+            <button type="button" id="orbit" aria-label="Rotate the 3D model. Drag sideways or use the arrow keys. Press Enter to turn, Escape to reset." data-label="旋转三维模型。左右拖动或用方向键旋转，按回车转动，按退出键复位。" aria-describedby="gesture">
+              <canvas id="specimen" aria-hidden="true"></canvas>
+            </button>
+            <div class="gesture">
+              <span id="gesture"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M5 12C-1 10-1 6 6 4s18-1 19 4c.3 3-5 5-11 5m3-3-3.5 3 3.5 2"/></svg><span data-zh="左右拖动旋转">Drag to rotate</span></span>
+              <button id="recenter" type="button" data-zh="还原视角" hidden>Reset view</button>
+              <button id="expand-volume" type="button" aria-haspopup="dialog" aria-controls="viewer" aria-label="Enlarge the 3D model on a dark background" data-label="在黑色背景上放大查看模型">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.38" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span data-zh="放大">Enlarge</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      <article id="cells" class="study" aria-labelledby="cells-title">
+        <div class="wrap">
+          <div class="study-head"><h2 id="cells-title" data-zh="虚拟细胞">Virtual cells</h2><span>VERA-Cell</span></div>
+          <div class="volume-slot" aria-hidden="true"></div>
+          <div class="spread">
+            <div class="report">
+              <h3 data-zh="我们在 32 项任务中有 18 项领先。">Our model led on 18 of 32 tasks.</h3>
+              <p data-zh="我带队开发了 VERA-Cell，用细胞的初始状态和一次干预，预测各个基因的表达变化。我们分别测试了药物、基因和细胞因子三类干预。">I led the development of VERA-Cell. We used a cell’s initial state to predict how gene expression would change after a drug, a genetic change or a cytokine signal.</p>
+              <p data-zh="在本地复现对照时，我们为 VERA-Cell 和 CellGemma 匹配了 1,073 个条件的对照样本。32 项任务等权计算，VERA-Cell 的平均 Pearson Δ 高出 0.0431。">We matched controls across 1,073 conditions in a local comparison with CellGemma. Giving each task equal weight, VERA-Cell’s mean Pearson Δ was 0.0431 higher.</p>
+              <button class="inspect-cell text-link" type="button" aria-pressed="false" aria-controls="cell-evaluation"><span data-zh="比较两组均值">Compare the means</span><span data-zh="回看任务数" hidden>Show task counts</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+            <figure id="cell-evaluation" aria-live="polite">
+              <div class="tasks">
+                <div class="grid32" aria-hidden="true"></div>
+                <figcaption><span data-zh="每个实心点表示 VERA-Cell 领先的一项任务">Each filled dot marks a task VERA-Cell led</span><b>18 / 32</b></figcaption>
+              </div>
+              <div class="means" hidden>
+                <div class="scale-chart" data-low="0.25" data-high="0.40">
+                  <div class="scale-top">
+                    <span class="axis" data-zh="32 项任务等权平均 Pearson Δ">Mean Pearson Δ, 32 tasks</span>
+                    <button class="scale-toggle" type="button" aria-pressed="false">
+                      <svg viewBox="0 0 21 16" aria-hidden="true"><path d="M1 8h19M6 3 1 8l5 5M15 3l5 5-5 5"/></svg>
+                      <span data-zh="完整刻度">Full scale</span><span hidden data-zh="放大刻度">Zoom in</span>
+                    </button>
+                  </div>
+                  <div class="caliper">
+                    <div class="measure-line" aria-hidden="true"></div>
+                    <div class="compare-row lead"><span>VERA-Cell</span><b>0.3429</b><i aria-hidden="true"></i></div>
+                    <div class="compare-row faint"><span>CellGemma</span><b>0.2998</b><i aria-hidden="true"></i></div>
+                    <div class="scale-ticks" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <figcaption><span data-zh="等权均值差">Difference in means</span><b>+0.0431</b></figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article id="genes" class="study" aria-labelledby="genes-title">
+        <div class="wrap">
+          <div class="study-head"><h2 id="genes-title" data-zh="基因扰动">Gene perturbation</h2><span>VERA-Gene</span></div>
+          <div class="volume-slot" aria-hidden="true"></div>
+          <div class="spread">
+            <div class="report">
+              <h3 data-zh="我们留出 1,445 个条件，检验预测能否成立。">We held out 1,445 conditions to test our predictions.</h3>
+              <p data-zh="如果改变一个基因的活性，其他基因的表达会怎么变？我们比较了 VERA-Gene 和另外三个模型。每个模型面对相同的留出条件，我们计算预测变化和实测变化之间的相关性。">How does changing one gene’s activity affect the others? We tested VERA-Gene against three other models on the same held-out conditions and measured how closely the predictions tracked the observed changes.</p>
+              <p data-zh="VERA-Gene 在四个细胞系中都排名第一。图中展示与 TxPert 的比较。">VERA-Gene ranked first in all four cell lines. The figure compares it with TxPert.</p>
+              <button type="button" data-note="result" class="text-link" aria-haspopup="dialog"><span data-zh="另一项研究里，多命中的 46 对来自哪一步？">Where did 46 extra hits come from?</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
+            </div>
+            <figure class="gene-chart">
+              <div class="scale-chart" data-low="0.50" data-high="0.65">
+                <div class="scale-top">
+                  <span class="axis" data-zh="四个细胞系的平均 Pearson Δ">Mean Pearson Δ, four cell lines</span>
+                  <button class="scale-toggle" type="button" aria-pressed="false">
+                    <svg viewBox="0 0 21 16" aria-hidden="true"><path d="M1 8h19M6 3 1 8l5 5M15 3l5 5-5 5"/></svg>
+                    <span data-zh="完整刻度">Full scale</span><span hidden data-zh="放大刻度">Zoom in</span>
+                  </button>
+                </div>
+                <div class="caliper">
+                  <div class="measure-line" aria-hidden="true"></div>
+                  <div class="compare-row lead"><span>VERA-Gene</span><b>0.609</b><i aria-hidden="true"></i></div>
+                  <div class="compare-row faint"><span>TxPert</span><b>0.552</b><i aria-hidden="true"></i></div>
+                  <div class="scale-ticks" aria-hidden="true"></div>
+                </div>
+              </div>
+              <figcaption><span data-zh="均值差">Difference in means</span><b>+0.057</b></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+      </div>
+      <article id="disease" class="study" aria-labelledby="disease-title">
+        <div class="wrap">
+          <div class="study-head"><h2 id="disease-title" data-zh="疾病模型">Disease models</h2><span>VERA-Patient</span></div>
+          <div class="spread">
+            <div class="report">
+              <h3 data-zh="治疗前的肿瘤 RNA，能告诉我们什么？">What can a tumor’s RNA tell us before treatment?</h3>
+              <p data-zh="我们回顾了 15 项公开研究的 957 份样本。VERA-Patient 根据治疗前的肿瘤 RNA 和癌种，在每项研究内分别排序，取前五分之一。选出的 198 份样本里，有 113 份来自对免疫治疗有应答的患者。">We revisited 957 samples from 15 public studies. Using pretreatment tumor RNA and cancer type, VERA-Patient ranked samples within each study. Of the 198 in the top fifth, 113 came from people who responded to immunotherapy.</p>
+              <p data-zh="这个比例提高了，但 295 份应答样本中还有 182 份未入选。结果尚需独立验证，不能用于临床决策。">The response rate was higher in that subset, but it left out 182 of the 295 samples from responders. This retrospective analysis needs independent validation and cannot guide treatment decisions.</p>
+              <button class="inspect-disease text-link" type="button" aria-pressed="false" aria-controls="patient-figure"><span data-zh="分开看入选和其余样本">Separate the top fifth</span><span data-zh="回看全部样本" hidden>Show all samples</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+            <figure id="patient-figure" aria-live="polite" aria-atomic="true">
+              <div class="constellation">
+                <button class="sample-toggle" type="button" aria-label="Separate the top fifth" data-label="分开看前五分之一和其余样本" aria-pressed="false">
+                  <canvas id="patients" aria-hidden="true" width="1200" height="770"></canvas>
+                </button>
+                <div class="patient-count"><b>30.8%</b><span>All samples</span></div>
+                <div class="other-count" aria-hidden="true"><b>24.0%</b><span data-zh="其余样本">Remaining</span></div>
+              </div>
+              <div class="sample-key"><i aria-hidden="true"></i><span data-zh="每个深色圆点代表一份应答样本">Each dark dot is a sample from a responder</span></div>
+              <figcaption><span data-zh="全部样本中应答的样本">Responders in all samples</span><b>295 / 957</b></figcaption>
+              <div class="unselected" aria-hidden="true"><span data-zh="其余样本中应答的样本">Responders in the rest</span><b>182 / 759</b></div>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="catalog">
+      <section id="projects" class="archive" aria-labelledby="projects-title">
+        <div class="wrap">
+          <div class="side">
+            <h2 id="projects-title"><span data-zh="代表项目">Selected projects</span></h2>
+            <div id="project-deck" hidden>
+              <div class="project-media"></div>
+              <div class="project-nav">
+                <span id="plate-title" aria-live="polite" aria-atomic="true"></span>
+                <button type="button" aria-label="Previous project" data-label="上一个项目"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+                <button type="button" aria-label="Next project" data-label="下一个项目"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="entries">
+          <details id="vera" open>
+            <summary><div class="entry-title"><b><span data-zh="VERA-AI">VERA-AI</span></b></div><div class="role" data-zh="联合创始人兼技术负责人 · 医疗科研与临床数据治理平台">Co-founder &amp; CTO · Clinical research software</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story">
+              <figure class="project-plate">
+              <button class="whole-chart" id="trace" type="button" aria-pressed="false">
+                <canvas class="engraving" id="reports" width="1000" height="680" role="img" aria-label="Two simulated lab results, 67 and 84 µmol/L. The increase is 17 µmol/L." data-label="两次模拟检验值为 67 和 84 µmol/L，差值为 17 µmol/L。"></canvas>
+                <span class="plate-action"><span class="trace-label"><span data-zh="回查两次检验">See the two lab results</span><span hidden data-zh="返回差值">Show change</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></span><span data-zh="模拟数据">Simulated data</span></span>
+              </button>
+              </figure>
+              <p data-zh="图中这项指标升高了 17 µmol/L，取的是哪两次检验结果？我带队开发了 VERA-AI。医生点开研究结果，就能查到计算所用的原始记录。数据留在院内，我们正与 5 家医院对接试用。">In this example, a lab value rose by 17 µmol/L. Which two tests did we use? I led the team that built VERA-AI so clinicians can trace a result back to the original reports. Records stay inside the hospital. We’re discussing pilots with five hospitals.</p></div>
+          </details>
+          <details id="carbon" open>
+            <summary><div class="entry-title"><b><span data-zh="CARBON">CARBON</span></b></div><div class="role" data-zh="第一作者 · RNA 结合蛋白的逐碱基结合谱预测">First author · RNA–protein binding</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story">
+              <figure class="project-plate">
+              <canvas class="engraving" id="carbon-score" width="1000" height="680" role="img" aria-label="CARBON, tasks with higher scores" data-label="CARBON 逐任务对照"></canvas>
+              <div class="plate-tools">
+                <div id="carbon-metric" class="plot-options" role="group" aria-label="Metric" data-label="指标"><button type="button" aria-pressed="true"><span data-zh="皮尔逊相关">Pearson r</span></button><button type="button" aria-pressed="false"><span data-zh="峰区 AUROC">Peak AUROC</span></button></div>
+                <div id="carbon-baseline" class="plot-options" role="group" aria-label="Compared with" data-label="对照模型"><button type="button" aria-pressed="true"><span data-zh="iDeepB">iDeepB</span></button><button type="button" aria-pressed="false"><span data-zh="RBPNet">RBPNet</span></button></div>
+              </div>
+              </figure>
+              <p data-zh="我将进化保守性分数与 RNA 序列逐碱基对齐，预测蛋白结合的位置和强度。在覆盖 150 种蛋白的 222 项 eCLIP 任务中，按 Pearson 相关系数比较，CARBON 分别在 220 项上超过 iDeepB、在 220 项上超过 RBPNet。">I aligned evolutionary conservation scores with individual RNA bases to predict where proteins bind and how strongly. We evaluated 222 eCLIP tasks across 150 proteins. CARBON beat iDeepB on 220 tasks by Pearson correlation and RBPNet on 220 by the same measure.</p><a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/CARBON"><span data-zh="研究代码">Research code</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
+          </details>
+          <details id="distill">
+            <summary><div class="entry-title"><b><span data-zh="Distill24">Distill24</span></b></div><div class="role" data-zh="第一作者 · 不规则事件序列的时间与类型联合预测">First author · Event prediction</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story">
+              <figure class="project-plate">
+              <canvas class="engraving" id="distill-ranks" width="1000" height="680" role="img" aria-label="Average ranks on Amazon, Taxi and Taobao" data-label="Amazon、Taxi 和 Taobao 上的平均名次"></canvas>
+              <div id="rank-metric" class="plot-options" role="group" aria-label="Metric" data-label="指标"><button type="button" aria-pressed="true"><span data-zh="时间误差">Time RMSE</span></button><button type="button" aria-pressed="false"><span data-zh="类型准确率">Type accuracy</span></button><button type="button" aria-pressed="false"><span data-zh="联合对数似然" title="Joint log-likelihood">Joint log L</span></button></div>
+              </figure>
+              <p data-zh="我为每类事件分别建模等待时间，再用它判断事件类型。我们在 6 个数据集上比较了 9 种基线。在 Amazon、Taxi 和 Taobao 三组数据上，Distill24 的时间误差和类型准确率平均排名第一，联合对数似然则是 S2P2 领先。Taxi 样本量与对照文献有差异。">I modeled the waiting time for each event type separately and used it to predict the type. We tested six datasets against nine baselines. On Amazon, Taxi and Taobao, Distill24 ranked first on average for timing error and type accuracy. S2P2 led on joint log-likelihood. Our Taxi sample size differed from the published comparison.</p></div>
+          </details>
+          <details id="shengjing">
+            <summary><div class="entry-title"><b><span data-zh="一梦入盛京">A Dream in Shengjing</span></b></div><div class="role" data-zh="第一负责人 · 中国大学生计算机设计大赛全国一等奖">Project lead · National first prize</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story">
+              <figure class="project-plate">
+              <button type="button" id="show-palace" class="whole-chart" aria-haspopup="dialog" aria-controls="palace-view">
+                <span class="palace-window"><img width="1600" height="900" loading="lazy" decoding="async" src="assets/shengjing.jpg" alt=""></span>
+                <span class="plate-action"><span><span data-zh="查看导览原图">View original</span><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></span><span data-zh="沈阳故宫">Shenyang Imperial Palace</span></span>
+              </button>
+              </figure>
+              <p data-zh="我带队完成沈阳故宫建筑文化交互可视化系统，负责信息架构设计、交互实现与作品交付。观众可以从导览页进入不同建筑主题，了解它们的历史和用途。">I led the team that built an interactive guide to Shenyang Imperial Palace. I designed the navigation and built the visualizations. Visitors choose one of three illustrated buildings to explore its architecture and history.</p></div>
+          </details>
+          </div>
+        </div>
+      </section>
+      <section id="open-source" class="archive" aria-labelledby="open-source-title">
+        <div class="wrap">
+          <div class="side">
+            <h2 id="open-source-title"><span data-zh="开源作品">Open source</span></h2>
+            <div id="starmap">
+              <canvas width="900" height="522" aria-hidden="true"></canvas>
+              <button type="button" aria-label="PaperSpine details" data-label="展开或收起 PaperSpine"><span>PaperSpine</span></button>
+              <button type="button" aria-label="ExamPass Assistant details" data-label="展开或收起 ExamPass Assistant"><span>ExamPass</span></button>
+            </div>
+            <div class="mark-readout">
+              <div class="mark-description" aria-live="off">
+                <span class="mark-title" data-zh="选一个标志，看星点如何重组。">Choose a mark to reshape the stars.</span>
+                <span class="mark-ref"></span>
+              </div>
+              <button id="restore-stars" type="button" aria-label="Restore the galaxies" data-label="恢复星团" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+            </div>
+          </div>
+          <div class="entries">
+          <details open>
+            <summary><div class="entry-title"><b><span data-zh="PaperSpine">PaperSpine</span></b><span class="year">★ 6,424</span></div><div class="role" data-zh="AI for Science 开源 Skill · 发起人兼核心开发者">AI for Science Skill · Creator &amp; lead developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我负责 PaperSpine 的架构设计和核心开发。研究者可以用它制定研究方案、分析数据，检验结论在不同假设下是否仍然成立。在一项大西洋气旋研究中，PaperSpine 基于 NOAA 的 42 个风暴季观测数据，比较了起始条件相近的气旋在 24 小时内的增强幅度。">I designed and built PaperSpine to help researchers plan studies, analyze data and test whether their findings hold under different assumptions. In one study, PaperSpine used 42 seasons of NOAA data to compare how much Atlantic storms intensified over 24 hours under similar starting conditions.</p>
+            <div class="research-links">
+              <a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/PaperSpine#research-cases"><span data-zh="研究案例与代码">Research cases &amp; code</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/PaperSpine"><span data-zh="GitHub 仓库">GitHub</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+              <div class="mark-anchor"></div>
+              <div class="affiliations" id="affiliations">
+                <div class="mark-intro">
+                  <span data-zh="PaperSpine 社区">PaperSpine community</span>
+                  <a class="external" href="https://wubing2023.github.io/PaperSpine/" target="_blank" rel="noopener noreferrer"><span data-zh="社区星图">Star atlas</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+                </div>
+                <div class="marks colleges" role="group" aria-label="Universities" data-label="高校">
+                  <button type="button" data-mark="tsinghua" aria-label="Tsinghua University" data-label="清华大学" aria-pressed="false" aria-controls="starmap" data-box="0,0,276,276"><i><img src="assets/affiliations/tsinghua.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="pku" aria-label="Peking University" data-label="北京大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/pku.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="jlu" aria-label="Jilin University" data-label="吉林大学" aria-pressed="false" aria-controls="starmap" data-box="19,18,208,208"><i><img src="assets/affiliations/jlu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="sjtu" aria-label="Shanghai Jiao Tong University" data-label="上海交通大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/sjtu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="zju" aria-label="Zhejiang University" data-label="浙江大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/zju.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="ustc" aria-label="University of Science and Technology of China" data-label="中国科学技术大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/ustc.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="fudan" aria-label="Fudan University" data-label="复旦大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/fudan.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="ucas" aria-label="University of Chinese Academy of Sciences" data-label="中国科学院大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/ucas.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="nju" aria-label="Nanjing University" data-label="南京大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/nju.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="whu" aria-label="Wuhan University" data-label="武汉大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/whu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="sysu" aria-label="Sun Yat-sen University" data-label="中山大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/sysu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="tongji" aria-label="Tongji University" data-label="同济大学" aria-pressed="false" aria-controls="starmap" data-box="0,0,175,175"><i><img src="assets/affiliations/tongji.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="stanford" aria-label="Stanford University" data-label="斯坦福大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/stanford.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="nus" aria-label="National University of Singapore" data-label="新加坡国立大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/nus.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="ntu" aria-label="Nanyang Technological University" data-label="南洋理工大学" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/ntu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="imperial" aria-label="Imperial College London" data-label="帝国理工学院" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/imperial.png" alt="" draggable="false" decoding="async"></i></button>
+                </div>
+                <div class="marks companies" role="group" aria-label="Companies" data-label="企业">
+                  <button type="button" data-mark="deepseek" aria-label="DeepSeek" data-label="DeepSeek" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/deepseek.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="huawei" aria-label="Huawei" data-label="华为" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/huawei.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="amd" aria-label="AMD" data-label="AMD" aria-pressed="false" aria-controls="starmap" data-box="0,9.05,24,5.85"><i><img src="assets/affiliations/amd.svg" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="spacex" aria-label="SpaceX" data-label="SpaceX" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/spacex.svg" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="tencent" aria-label="Tencent" data-label="腾讯" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/tencent.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="alibaba" aria-label="Alibaba" data-label="阿里巴巴" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/alibaba.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="baidu" aria-label="Baidu" data-label="百度" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/baidu.png" alt="" draggable="false" decoding="async"></i></button>
+                  <button type="button" data-mark="meituan" aria-label="Meituan" data-label="美团" aria-pressed="false" aria-controls="starmap"><i><img src="assets/affiliations/meituan.png" alt="" draggable="false" decoding="async"></i></button>
+                </div>
+                <div class="provenance" data-zh="所列为个人试用记录与 GitHub 加星者公开资料中的部分机构，不代表机构采用或背书。">Selected affiliations of people who tried or starred PaperSpine. No institutional endorsement is implied.</div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary><div class="entry-title"><b><span data-zh="ExamPass Assistant">ExamPass Assistant</span></b><span class="year">★ 816</span></div><div class="role" data-zh="独立开发">Independent developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我开发了 ExamPass，把 PPT、Word 和 PDF 讲义整理成章节笔记与交互自测题，做题时可以直接对照原页。">I built ExamPass to turn slides, Word files and PDFs into chapter notes and practice questions. Every answer can be checked against the original page.</p>
+            <a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/ExamPass-Assistant"><span data-zh="查看 ExamPass">View ExamPass</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
+          </details>
+            <p class="source" data-zh="两个星团分别表示两个项目在 2026 年 11 月 26 日的 GitHub 星标数。">The two galaxies show GitHub stars as of November 26, 2026.</p>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="archive" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="side"><h2 id="about-title"><span data-zh="个人经历">Experience</span></h2>
+            <button type="button" class="whole-chart" id="catalyst" aria-pressed="false">
+              <canvas class="engraving" id="lattice" width="1000" height="680" role="img" aria-label="An illustration of a single atom on a support" data-label="单原子与载体结构示意"></canvas>
+              <span class="plate-action"><span><span data-zh="从上方观察">View from above</span><span hidden data-zh="返回侧面">Side view</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></span><span data-zh="单原子位点">Single-atom site</span></span>
+            </button>
+          </div>
+          <div class="entries">
+          <details id="dalian" open>
+            <summary><div class="entry-title"><b><span data-zh="中国科学院大连化学物理研究所">Dalian Institute of Chemical Physics, CAS</span></b><span class="year" data-zh="2024.07–08">Jul–Aug 2024</span></div><div class="role" data-zh="张涛院士团队 · 科研实习生">Research intern · Academician Tao Zhang’s group</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我在张涛院士团队的航天催化与新材料研究室实习，整理单原子催化剂的结构和性质数据，建立数据集。我用机器学习预测催化活性和稳定性，筛选候选材料。">In the Laboratory of Aerospace Catalysis and New Materials, I built a dataset linking the structures of single-atom catalysts to their properties. I trained models to screen candidates for both activity and stability.</p></div>
+          </details>
+          <details id="company" open>
+            <summary><div class="entry-title"><b><span data-zh="数唯智科 · VERA-AI">VERA-AI</span></b></div><div class="role" data-zh="联合创始人兼技术负责人 · 医疗科研数据系统">Co-founder &amp; CTO · Clinical data systems</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我在数唯智科负责技术和研发团队。构建研究队列时，我们为每个结果保留多次检验的取值时间窗、清洗规则版本和原始行号。医生对结果有疑问，可以沿着这条记录逐步复核。">I lead the engineering team. We built a record of how each study cohort was assembled, including the time window for repeated tests, the version of the cleaning rules and the original report rows. That lets a clinician retrace a calculation when a result looks wrong.</p><a class="external" href="#vera"><span data-zh="回查一条模拟结果">Trace a sample result</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+          </details>
+          <details id="shanghai">
+            <summary><div class="entry-title"><b><span data-zh="上海人工智能实验室">Shanghai AI Laboratory</span></b><span class="year" data-zh="2026.07–09">Jul–Sep 2026</span></div><div class="role" data-zh="Skill Hub 共建者">Skill Hub contributor</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我参与上海人工智能实验室的 Skill Hub 共建。实验室将我发起和开发的 PaperSpine 选为科研方向的教学案例和开发模板。">I contributed PaperSpine to the lab’s Skill Hub. The lab selected it as a teaching example and template for researchers building AI for Science skills.</p><a class="external" href="#open-source"><span data-zh="查看 PaperSpine">See PaperSpine</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+          </details>
+          <details id="doubao">
+            <summary><div class="entry-title"><b><span data-zh="豆包 MCP Hub">Doubao MCP Hub</span></b><span class="year" data-zh="2026.07–08">Jul–Aug 2026</span></div><div class="role" data-zh="学术 Skill 共建者">Academic tools contributor</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我负责「参考文献审计」和「论文精读」两项 Skill 的流程设计、跨客户端适配与验收。前者逐条核对引文是否支撑论点，后者还原论文从方法、证据到结论的推理过程。">I designed two research tools, adapted them across clients and ran acceptance tests. The citation auditor checks a claim against its source. The reading tool reconstructs how a paper’s methods and evidence support its conclusions.</p></div>
+          </details>
+          <details id="jilin">
+            <summary><div class="entry-title"><b><span data-zh="吉林大学">Jilin University</span></b><span class="year">2024–2028</span></div><div class="role" data-zh="人工智能学院 · 人工智能专业本科在读">B.S. candidate · Artificial Intelligence</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story"><p data-zh="我在吉林大学人工智能学院攻读人工智能专业，预计 2028 年 6 月毕业。2025—2026 学年专业综合排名 11/80。">I study artificial intelligence at Jilin University and expect to graduate in June 2028. I ranked 11th in my class of 80 in the 2025–26 academic year.</p></div>
+          </details>
+          </div>
+        </div>
+      </section>
+      <section id="honors" class="archive" aria-labelledby="honors-title">
+        <div class="wrap">
+          <h2 id="honors-title"><span data-zh="奖学金与荣誉">Honors</span></h2>
+          <div class="entries">
+          <details name="honors" id="yanbao">
+            <summary><span class="entry-title"><b><span data-zh="燕宝奖学金">Yanbao Scholarship</span></b><span class="year" data-zh="2026.12">Dec 2026</span></span><span class="role" data-zh="吉林大学本科生燕宝奖学金">Jilin University · Undergraduate scholarship</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story" id="note-yanbao">
+              <p data-zh="在燕宝奖学金答辩中，我介绍了如何用训练时没见过的基因靶点检验模型，也演示了医生如何从研究结果追溯到院内原始病历。">In my scholarship presentation, I showed how I tested a model on gene targets it hadn’t seen in training and how clinicians can trace a study result back to the original record.</p>
+            </div>
+          </details>
+          <details name="honors" id="college">
+            <summary><span class="entry-title"><b><span data-zh="学院二等奖学金">College Scholarship, Second Class</span></b><span class="year">2024–2026</span></span><span class="role" data-zh="吉林大学人工智能学院">College of Artificial Intelligence, Jilin University</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story" id="note-college">
+              <p data-zh="我连续两学年获学院二等奖学金，分别为 2024—2025 学年和 2025—2026 学年。">I received the scholarship in two consecutive academic years, 2024–25 and 2025–26.</p>
+            </div>
+          </details>
+          <details name="honors" id="competition">
+            <summary><span class="entry-title"><b><span data-zh="中国大学生计算机设计大赛">Chinese Collegiate Computing Competition</span></b><span class="year" data-zh="2026.08">Aug 2026</span></span><span class="role" data-zh="全国一等奖 · 第一负责人">National first prize · Project lead</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story" id="note-competition">
+              <p data-zh="我作为第一负责人带队完成《一梦入盛京》。这套沈阳故宫交互导览系统在 5 月获吉林省赛一等奖，8 月获第十九届全国赛一等奖。">I led the team behind A Dream in Shengjing. Our interactive guide won first prize in Jilin in May, then first prize at the 19th national competition in August.</p><a class="external" href="#shengjing"><span data-zh="查看导览作品">See the guide</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+            </div>
+          </details>
+          <details name="honors" id="fair">
+            <summary><span class="entry-title"><b><span data-zh="第二十八届中国国际高新技术成果交易会">China Hi-Tech Fair</span></b><span class="year" data-zh="2026.11">Nov 2026</span></span><span class="role" data-zh="优秀科研成果创新奖 · VERA-AI 团队">Research Innovation Award · VERA-AI team</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story" id="note-fair">
+              <p data-zh="我带队研发的 VERA-AI 由深圳理工大学参展，在第二十八届高交会首次公开亮相。项目获团队优秀科研成果创新奖。">VERA-AI made its public debut at the 28th China Hi-Tech Fair. Shenzhen University of Advanced Technology exhibited the platform, and our team received the award for the research project.</p>
+            </div>
+          </details>
+          <details name="honors" id="suat">
+            <summary><span class="entry-title"><b><span data-zh="深圳理工大学 AI for Science">AI for Science · SUAT</span></b><span class="year">2026</span></span><span class="role" data-zh="最佳创新奖 · VERA-AI 团队">Best Innovation Award · VERA-AI team</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="story" id="note-suat">
+              <p data-zh="我们凭借 VERA-AI 获得深圳理工大学第二届 AI for Science 创新应用大赛最佳创新奖。">Our team received the Best Innovation Award for VERA-AI at the second AI for Science Innovation and Application Competition at Shenzhen University of Advanced Technology.</p><a class="external" href="#vera"><span data-zh="查看 VERA-AI">Explore VERA-AI</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+            </div>
+          </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="correspondence">
+        <div class="recipient">
+          <h2 id="contact-title"><span data-zh="联系">Get in</span><em data-zh="我"> touch</em></h2>
+          <div class="write">
+            <a class="address" href="mailto:1298672751@qq.com">1298672751@qq.com<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            <button class="copy icon-button" type="button" data-copy="1298672751@qq.com" aria-label="Copy email" data-label="复制邮箱">
+              <svg class="icon" aria-hidden="true"><use href="#copy"/><path class="copied" d="m4 12 5.5 5.5L20 6" pathLength="1"/></svg>
+            </button>
+          </div>
+          <a class="github profile" href="https://github.com/WUBING2023" rel="noopener noreferrer" target="_blank"><img src="assets/github.svg" alt="" width="24" height="24">github.com/WUBING2023<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+        <button type="button" id="exchange" aria-label="Pass a signal between the cells" data-label="在两个细胞间传递信号">
+          <canvas width="880" height="739" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <div class="end">
+        <div class="socials">
+          <a class="external" href="https://x.com/Wbingo353332" rel="noopener noreferrer" target="_blank">X<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+          <button class="copy" data-copy="91362158854" type="button" aria-label="Copy Douyin ID" data-label="复制抖音号"><span data-zh="抖音">Douyin</span><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+          <button class="copy" data-copy="4770513150" type="button" aria-label="Copy Xiaohongshu ID" data-label="复制小红书号"><span data-zh="小红书">Xiaohongshu</span><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <div class="legal"><span>© 2026 Bin Wu</span><a href="#top" class="external"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#forward"/></svg></a></div>
+      </div>
+
+    </div>
+  </footer>
+  <div class="notice" role="status" aria-live="polite"></div>
+  <dialog id="notebook" aria-labelledby="notebook-title">
+    <div class="leaf-bar">
+      <span class="leaf-brand" id="notebook-title"><span>Bin Wu</span><i aria-hidden="true">/</i><span data-zh="研究对照">Research comparison</span></span>
+      <button type="button" class="leaf-close icon-button" aria-label="Close comparison" data-label="关闭对照" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="leaf-scroll">
+      <article class="trial" aria-labelledby="trial-title">
+        <header class="trial-head">
+          <p class="marginalia" data-zh="Functional Kernel 与 TxPert">Functional Kernel vs. TxPert</p>
+          <h2 id="trial-title"><span data-zh="多命中的 46 对">46 extra matches</span> <span data-zh="来自哪一步？">What changed?</span></h2>
+        </header>
+        <figure class="dial">
+          <div class="dial-body">
+            <svg id="counter" viewBox="-244 -244 488 488" aria-hidden="true"></svg>
+            <div class="tally" aria-hidden="true"><strong>144</strong><span data-zh="命中 / 447 对">of 447 pairs</span></div>
+          </div>
+          <figcaption class="sr-read" aria-live="polite" aria-atomic="true" id="score-readout"></figcaption>
+          <div class="cases" role="group" aria-label="Compare results" data-label="对照结果">
+            <button type="button" data-case="base" aria-pressed="false" data-zh="TxPert">TxPert</button>
+            <button type="button" data-case="swap" aria-pressed="false" data-zh="只换名额" hidden>Allocation only</button>
+            <button type="button" data-case="ours" aria-pressed="true" data-zh="两项都换">Functional Kernel</button>
+          </div>
+          <span class="dot-key" data-zh="每点是一个名额，亮点是命中数。">One dot per slot. Bright dots count hits.</span>
+          <span class="dot-key single-key" hidden data-zh="切换后两项。十二点方向只差一个亮点。">Compare the last two. Watch the dot at twelve o’clock.</span>
+        </figure>
+        <div class="trial-text">
+          <div class="before-swap">
+            <p data-zh="我们用 K562 细胞的已有实验数据评估两种方法。每种方法选出 447 对基因。如果分别扰动两个基因后细胞响应相似，这一对就算命中。">We checked each method’s 447 selected pairs against existing K562 data. A pair counted as a match if perturbing each gene separately produced similar cell responses.</p>
+            <p data-zh="我设计的 Functional Kernel 按基因功能的相似程度给已有实验结果加权。它命中 144 对，我们重训的 TxPert 命中 98 对。哪一步对命中数的影响更大？">I designed Functional Kernel to weight measured responses by how closely the genes’ functions match. It found 144 pairs, compared with 98 for our retrained TxPert model. Which change made the bigger difference?</p>
+            <div class="choices">
+              <button type="button" data-guess="rank"><span data-zh="组内排序">Ranking pairs within each group</span><svg aria-hidden="true" class="icon"><use href="#forward"/></svg></button>
+              <button type="button" data-guess="slots"><span data-zh="各组名额分配">Allocating slots across groups</span><svg aria-hidden="true" class="icon"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+          <div class="after-swap" hidden>
+            <p class="finding" tabindex="-1" id="finding">
+              <span data-why="rank" data-zh="保留原来的排序，仍然命中了 143 对。">The original ranking still yielded 143 matches.</span>
+              <span data-why="slots" data-zh="只调整名额分配，命中数就增加了 45 对。">Changing just the allocation added 45 hits.</span>
+            </p>
+            <p data-zh="保留 TxPert 的组内排序，改用 Functional Kernel 分配各组名额，命中数从 98 提高到 143。再改用 Functional Kernel 排序，命中数为 144。">I kept TxPert’s ranking within each group and used Functional Kernel to divide up the 447 slots. The count rose from 98 to 143. Changing the ranking as well added just one more hit.</p>
+            <p class="boundary" data-zh="这次回顾固定了 95 个靶点的分组。改变分组可能影响归因。多重校正后，精确率差的区间包含零。">We used one fixed grouping of 95 targets. A different grouping could change the result. After adjustment for multiple comparisons, the interval for the precision difference included zero.</p>
+            <div class="reply-row">
+              <button type="button" class="inline-action" data-reset data-zh="重置">Reset</button>
+              <a class="inline-action" data-reply="result" href="mailto:1298672751@qq.com"><span data-zh="讨论这组结果">Discuss this result</span><svg aria-hidden="true" class="icon"><use href="#ne"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="palace-view" aria-labelledby="guide-title">
+    <div class="palace-bar"><span id="guide-title" data-zh="一梦入盛京 · 导览原图">A Dream in Shengjing</span>
+      <button type="button" id="guide-zoom" aria-pressed="false"><span data-zh="放大">Zoom in</span><span hidden data-zh="适应屏幕">Fit to screen</span></button>
+      <button type="button" id="guide-close" aria-label="Close guide" data-label="关闭导览图"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <div class="guide-scroll" tabindex="0"><img alt="Interactive guide to the architecture of Shenyang Imperial Palace"></div>
+  </dialog>
+</body>
+</html>

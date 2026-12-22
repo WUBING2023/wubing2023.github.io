@@ -1,0 +1,39 @@
+/* Keep the dates in the margin. Names align with the Experience column. */
+#honors .wrap{display:grid;grid-template-columns:25% 71%;gap:4%;align-items:start;padding-top:clamp(78px,11svh,138px)}
+#honors-title{font-size:clamp(38px,3.45vw,64px);line-height:1.1;letter-spacing:-.04em;padding-top:.08em}
+#honors-title:lang(zh-CN){font-size:clamp(29px,2.75vw,50px);letter-spacing:0}
+#honors .entries{--dates:21.13%;font-size:clamp(16px,1.15vw,20px)}
+#honors .entries>details{overflow-anchor:none;scroll-margin-top:clamp(76px,11svh,125px)}
+#honors .entries>details.arrived{animation:none}
+#honors .entries>details::before{content:none}
+#honors summary{padding:1.06em 2em 1.06em var(--dates);touch-action:manipulation}
+#honors summary>.icon{top:1.29em;width:.95em;height:.95em;stroke-width:1.4;color:var(--muted);transition:transform .18s var(--ease)}
+#honors summary:hover .icon{transform:none;color:var(--ink)}
+#honors details[open] summary>.icon{transform:rotate(45deg);color:var(--ink)}
+#honors .entry-title{font-size:1.16em;line-height:1.32;flex-wrap:nowrap;gap:.65em;letter-spacing:-.022em}
+#honors .entry-title b,#honors .role{translate:none}
+#honors .entry-title b{font-weight:435}
+#honors .role{display:block;line-height:1.45;font-size:.91em;margin-top:.28em}
+#honors .year{position:absolute;top:1.46em;left:0;font-size:clamp(13px,1vw,16px);line-height:1.5}
+#honors .story{padding:0 2em 1.12em var(--dates);animation:none}
+#honors .story .external{display:inline-flex;margin-top:.38em;min-height:40px}
+#honors .entries details::details-content{transition:none}
+@media(max-width:940px) and (orientation:portrait),(max-width:759px){
+  #honors .wrap{display:block;max-width:660px}
+  #honors-title{margin-bottom:.6em;font-size:clamp(34px,8.6vw,46px);padding:0}
+  #honors-title:lang(zh-CN){font-size:clamp(28px,7.4vw,40px)}
+  #honors .entries{--dates:0px;font-size:clamp(16px,3.96vw,18px)}
+  #honors summary{padding-block:1em}
+  #honors summary>.icon{top:1.19em}
+  #honors .entry-title{font-size:1.08em;gap:.5em;align-items:baseline}
+  #honors .role{margin-right:-2em;font-size:.875em}
+  #honors .story{padding-right:0}
+  #honors .year{position:static;font-size:13px}
+  #honors .story .external{min-height:44px}
+}
+@media(orientation:landscape) and (max-height:530px){
+  #honors .wrap{padding-block:70px 6px}
+  #honors summary{padding-block:.77em}
+  #honors summary>.icon{top:1em}
+  #honors .year{top:1.13em}
+}
