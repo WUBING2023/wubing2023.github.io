@@ -25,15 +25,15 @@
       if(localStorage.getItem('bw:lab-theme')==='light') document.documentElement.dataset.theme='light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/folio.css">
+  <link rel="stylesheet" href="assets/folio.css?v=6662e1ab">
   <link rel="stylesheet" href="assets/honors.css">
   <script defer src="assets/network.js"></script>
-  <script defer src="assets/folio.js"></script>
+  <script defer src="assets/folio.js?v=9e7e526a"></script>
   <script defer src="assets/evidence.js"></script>
   <script defer src="assets/specimens.js"></script>
   <script defer src="assets/volumes.js"></script>
-  <script defer src="assets/notation.js"></script>
-  <script defer src="assets/field.js"></script>
+  <script defer src="assets/notation.js?v=2a405e39"></script>
+  <script defer src="assets/field.js?v=69c24f9b"></script>
   <script defer src="assets/notebook.js"></script>
   <script defer src="assets/margins.js"></script>
   <script defer src="assets/projects.js"></script>
@@ -72,6 +72,18 @@
       <button type="button" class="more-bio text-link" aria-haspopup="dialog" aria-controls="bio-long" data-zh="简介">About</button>
       <a class="git text-link" href="https://github.com/WUBING2023" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
       <button type="button" id="show-index" aria-haspopup="dialog" aria-controls="menu"><span data-zh="目录">Index</span><i aria-hidden="true"></i></button>
+      <div class="preferences">
+        <button type="button" id="language" aria-label="中文 · Switch to Chinese" data-label="EN · 切换到英文" translate="no"><span data-zh="EN">中文</span></button>
+        <button type="button" id="theme" aria-label="Use light mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.58 4.58l1.77 1.77m11.3 11.3 1.77 1.77m0-14.84-1.77 1.77m-11.3 11.3-1.77 1.77"/>
+            </g>
+            <path class="moon" d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1a9.2 9.2 0 1 0 11.2 11.2Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   <dialog id="menu" class="sheet" aria-label="Index" data-label="页面目录">
@@ -90,8 +102,6 @@
       </nav>
       <div class="rail-base">
         <a href="https://github.com/WUBING2023" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
-        <button id="language" type="button" data-zh="English">中文</button>
-        <button id="theme" type="button" aria-label="Use light mode" data-label="切换配色"><i></i><span>Light</span></button>
       </div>
     </div>
   </dialog>
@@ -135,7 +145,10 @@
         <div class="wrap">
           <div class="opening">
             <h1 id="name" aria-label="Bin Wu" lang="en">B<span id="letter">i</span>n Wu</h1>
-            <button id="seed" type="button" aria-label="Drag the dot to the cell to send a cytokine signal" data-label="拖动圆点到细胞，传递细胞因子信号" aria-controls="plate rna"></button>
+            <button id="seed" type="button" aria-label="Send 01 from the i to the cell" aria-controls="plate rna">
+              <span class="seed-ring" aria-hidden="true"></span>
+              <canvas id="initial-ink" aria-hidden="true"></canvas>
+            </button>
             <p class="thesis"><span data-zh="我想找到一种数学语言，">I’m looking for a mathematical language</span><br><span data-zh="写清">to describe </span><em data-zh="生命如何变化。">how life changes.</em></p>
           </div>
           <div class="hero-base">

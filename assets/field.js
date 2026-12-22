@@ -34,6 +34,7 @@
   let renderer=null;
   const net=window.BinWuNetwork,art=net.silver(()=>ligand(null,0,0,1,0)),paint=net.diagram(strand,art);
   const code=window.BinWuNotation.make(shapes);
+  const initial=window.BinWuNotation.emitter(seed,dot);
   const writing=code.pulse;
   const pointOnScreen=(u,v)=>[x+(u-.5)*s,y+(v-.5)*s];
   function canvasSize(c,w,h,d){
@@ -50,7 +51,9 @@
       [W*.728,H*.502,min(W*.552,H*.861)];
     const d=rect(dot),heading=rect($('#name')),parent=rect($('.opening'));
     // The optical centre of the tittle in the embedded Roman face.
-    const sx=d.left+d.width*.64,sy=heading.top+heading.height*.25;
+    const typeSize=parseFloat(getComputedStyle(dot).fontSize);
+    const sx=d.left+typeSize*.1245,sy=heading.top+heading.height*.25;
+    initial.layout(typeSize,min(3,devicePixelRatio||1));
     fromDot=[sx,sy-h.top-(parseFloat($('.opening').style.translate?.split(' ')[1])||0)];
     const ceiling=$('.brand').getBoundingClientRect().bottom+3;
     const floor=fromDot[1]-.139*heading.height;
@@ -428,6 +431,10 @@
   let launched=0,journey=0,hold,deltaEnd=0,drag=null,lastPoint=null,returnFrom=null;
   let lastSignal,cleared=false,elapsed=0,linger=0,returnRadius=-.14,returnTarget=0;
   const transmission=2.28;
+  // The same clock drives the letter, its flight and the cell. Keep any
+  // requested next step through a scroll, language change or open dialog.
+  const charge=.54;
+  let direct=false,queued=0,queuedAt=0,inkAt=0,echo=false;
   let second=false;
   const messengers=[['cytokine','vesicle','strand'],['antibody','helix','hairpin']];
   const receptors=[[[.128,.422],[.211,.245],[.113,.557]],[[.332,.187],[.656,.201],[.489,.13]]];
@@ -437,12 +444,15 @@
   }
   function describeCarrier(){
     const en=root.lang==='en';
-    const item=second?
+    const item=direct?(en?['binary signal','DNA signal','silver signal']:['二进制信号','DNA 信号','银白信号'])[phase]:second?
       (en?['antibody','binary helix','RNA hairpin']:['抗体','二进制螺旋','RNA 发卡'])[phase]:
       (en?['cytokine','binary vesicle','ACU strand']:['细胞因子','二进制囊泡','ACU 单链'])[phase];
-    root.dataset.messenger=messengers[+second][phase];
+    root.dataset.messenger=direct?[second?'helix':'vesicle','dna',second?'antibody':'cytokine'][phase]:messengers[+second][phase];
     factor.title=en?'Drag the '+item+' to the membrane':'拖动'+item+'到细胞膜';
-    seed.setAttribute('aria-label',en?'Send the '+item+' to the cell':'向细胞发送'+item);
+    const busy=mode==='bound'||(mode==='flight'&&pinned);
+    const next=((mode==='retreat'?0:phase)+1+Number(busy)+queued)%3;
+    const symbol=next===1?'01':next===2?'ACTG':en?'silver particles':'银白粒子';
+    seed.setAttribute('aria-label',en?'Send '+symbol+' from the i to the cell':'从 i 向细胞发送'+(next?' ':'')+symbol);
   }
   document.addEventListener('languagechange',describeCarrier);
   function transmit(c,t,alpha){
@@ -503,11 +513,12 @@
   }
   function rest(form,time){
     phase=form;mode='idle';age=0;opacity=0;lastPoint=null;
+    if(hold)direct=false;
+    if(!form){manual(false);direct=false}
     dock();describeCarrier();
-    autoAt=time+[2.92,2.22,2.66][form];
+    autoAt=time+(queued?.42:[2.92,2.22,2.66][form]);
     root.dataset.code=names[form];
     root.dataset.carrier='none';
-    if(!form)manual(false);
   }
   root.dataset.code=names[0];
   root.dataset.carrier='none';
@@ -517,18 +528,38 @@
     send.querySelectorAll('span').forEach((l,i)=>l.hidden=Number(on)!==i);
   }
   function release(){
+    queued=0;
     if(mode==='retreat'||mode==='idle'&&!phase)return;
     manual(false);
     returnTarget=writing.to;returnRadius=writing.radius;
     mode='retreat';deltaEnd=elapsed;prevOpacity=opacity;
-    returnFrom=lastPoint;
+    returnFrom=lastPoint;describeCarrier();
   }
-  function fly(manualTrigger=false,start=null){
+  function fly(manualTrigger=false,start=null,fromLetter=false){
+    // A visitor can take over a slow automatic approach. Fade its last
+    // rendered pose while the new signal forms, without moving it backwards.
+    echo=fromLetter&&mode==='flight'&&!cleared;
+    direct=fromLetter;
     manual(manualTrigger);
-    hold=start;mode='flight';launched=elapsed;linger=0;
+    inkAt=seed.hasAttribute('data-writing')?elapsed-.12:elapsed;
+    hold=start;mode='flight';launched=elapsed+(direct&&!start?charge:0);linger=0;
     journey=start?clamp(hypot(start[0]-foothold[0],start[1]-foothold[1])/420,.16,.92):
       manualTrigger?1.85:(small?4.08:3.83)+.12*phase;
-    lastPoint=null;age=0;root.dataset.carrier=packets[phase];
+    lastPoint=null;age=0;
+    root.dataset.carrier=direct?names[(phase+1)%3]:packets[phase];
+    describeCarrier();
+  }
+  function sendLetter(){
+    if(!renderer||mode==='dragging')return;
+    if((mode==='idle'&&!queued)||(mode==='flight'&&!pinned)){
+      fly(true,null,true);
+      return;
+    }
+    // Never rewind a wave already crossing the membrane. Two more taps
+    // can request the rest of a round, without an unbounded backlog.
+    if(!queued)queuedAt=elapsed;
+    queued=min(2,queued+1);
+    describeCarrier();
   }
   function toggle(next=false){
     if(mode==='retreat')return;
@@ -538,7 +569,7 @@
     fly(true);
   }
   send.addEventListener('click',()=>toggle());
-  seed.addEventListener('click',e=>{if(e.detail===0)toggle(true)});
+  seed.addEventListener('click',e=>{if(e.detail===0)sendLetter()});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!e.defaultPrevented&&!$('dialog[open]')&&show>.02)release();
   });
@@ -585,15 +616,17 @@
     return (u*u+v*v)*3.38+u*v*1.6<1.0 || hypot(px-foothold[0],py-foothold[1])<max(36,s*.095);
   }
   function beginDrag(e){
-    if(!e.isPrimary||e.button!==0||show<.05||mode==='retreat'||mode==='bound')return;
+    if(!e.isPrimary||e.button!==0||show<.05||drag)return;
+    const locked=mode==='retreat'||mode==='bound';
+    if(locked&&e.currentTarget!==seed)return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,down:[e.clientX,e.clientY],here:[e.clientX,e.clientY],moving:false};
+    drag={id:e.pointerId,down:[e.clientX,e.clientY],here:[e.clientX,e.clientY],moving:false,locked};
   }
   function moveDrag(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    if(!drag.moving&&hypot(e.clientX-drag.down[0],e.clientY-drag.down[1])>4){
-      drag.moving=true;mode='dragging';manual(false);
+    if(!drag||drag.id!==e.pointerId||drag.locked)return;
+    if(!drag.moving&&hypot(e.clientX-drag.down[0],e.clientY-drag.down[1])>6){
+      drag.moving=true;mode='dragging';manual(false);queued=0;
     }
     drag.here=[e.clientX,e.clientY];
   }
@@ -601,12 +634,16 @@
     if(!drag||drag.id!==e.pointerId)return;
     const d=drag;drag=null;
     if(e.type!=='pointerup'){if(d.moving)release();return}
-    if(!d.moving){toggle(true);return}
+    if(!d.moving){
+      if(d.locked&&hypot(e.clientX-d.down[0],e.clientY-d.down[1])>6)return;
+      if(e.currentTarget===seed)sendLetter();else toggle(true);
+      return;
+    }
     if(!inCell(...d.here)){release();return}
     // Contact is always at the membrane, even if a finger moved right into the centre.
     const aim=pointOnScreen(.46,.46);
     const dest=hypot(d.here[0]-aim[0],d.here[1]-aim[1])<.38*s?foothold:d.here;
-    fly(true,dest);
+    fly(true,dest,direct);
   }
   [factor,seed].forEach(el=>{
     el.addEventListener('pointerdown',beginDrag);
@@ -631,7 +668,11 @@
     // running three more deliveries while they read a different chapter.
     if(alpha>.005&&!$('dialog[open]'))elapsed+=dt;else dt=0;
     const time=elapsed;
-    if(mode==='idle'&&time>=autoAt&&show>.98&&!pinned&&!drag&&dt>0)fly(false);
+    if(mode==='idle'&&time>=autoAt&&show>.98&&(!pinned||direct||queued)&&!drag&&dt>0){
+      const resume=direct||queued>0;
+      if(queued)queued--;
+      fly(resume,null,resume);
+    }
     if(mode==='flight'){
       if(drag)launched+=dt;
       else if(!pinned&&lastPoint&&cursor&&show>.9&&linger<.78){
@@ -639,7 +680,7 @@
         const wait=dt*.68*(1-step(30,74,d));
         launched+=wait;linger+=wait;
       }
-      if(time-launched>=journey){mode='bound';arrival=time;age=0;opacity=1;}
+      if(time-launched>=journey){mode='bound';arrival=time;age=0;opacity=1;describeCarrier()}
     }
     if(mode==='bound'){
       age=time-arrival;
@@ -648,8 +689,19 @@
         rest((phase+1)%3,time);
       }
     }
-    let size=phase?clamp(W*.095,small?81:102,141):clamp(W*.036,small?32:35,58);
-    if(phase&&small)size=clamp(min(.237*W,.112*H),68,109);
+    const carrier=direct?(phase+1)%3:phase;
+    const sourceTime=time-launched;
+    // Keep the type visible at its source until the same alphabet starts
+    // spreading through the membrane. A queued signal can occupy it sooner.
+    const charging=mode==='flight'&&direct&&!hold&&sourceTime<.26;
+    const sending=direct&&!hold&&(mode==='flight'||mode==='bound');
+    const waiting=queued>0&&!charging;
+    const ink=waiting?step(0,.12,time-queuedAt):
+      sending?step(0,.12,time-inkAt)*(1-step(.1,.46,age)):0;
+    const next=mode==='retreat'?1:(phase+(mode==='idle'?1:2))%3;
+    initial.paint(waiting?next:carrier,time,ink,root.dataset.theme==='light',time-(waiting?queuedAt:inkAt));
+    let size=carrier?clamp(W*.095,small?81:102,141):clamp(W*.036,small?32:35,58);
+    if(carrier&&small)size=clamp(min(.237*W,.112*H),68,109);
     let at=null,amount=1,target=phase;
     let radius=-.13;
     if(mode==='retreat'){
@@ -669,10 +721,10 @@
         // Form under the masthead, narrow along the margin, then unfold
         // before reaching the membrane. Keep the same set of glyphs.
         if(small){
-          const across=min(size,(phase?.85:.42)*headroom);
-          const narrow=min(across,W*(phase?.109:.056));
+          const across=min(size,(carrier?.85:.42)*headroom);
+          const narrow=min(across,W*(carrier?.109:.056));
           size=lerp(lerp(across,narrow,step(.412,.554,k)),size,step(.677,.839,k));
-        }else size=lerp(min(size,H*(phase?.162:.061)),size,step(.44,.69,k));
+        }else size=lerp(min(size,H*(carrier?.162:.061)),size,step(.44,.69,k));
         size*=.286+.714*step(.025,.25,k);
       }
       state('approaching');
@@ -693,6 +745,14 @@
     writing.from=phase;writing.to=target;
     writing.strength=(phase||target)?amount*alpha:0;
     writing.radius=radius;
+    if(echo){
+      const remainder=1-step(0,.24,sourceTime+charge);
+      if(charging&&remainder>0){
+        air.style.opacity=String(remainder*alpha);factor.hidden=true;
+        return -1;
+      }
+      air.style.opacity='';echo=false;
+    }
     if(!cleared){
       breeze.setTransform(1,0,0,1,0,0);breeze.clearRect(0,0,air.width,air.height);
       cleared=true;
@@ -703,10 +763,11 @@
       breeze.setTransform(air.width/176,0,0,air.height/176,0,0);
       // Follow the signal clock so the carrier keeps its exact pose while offscreen.
       const hit=mode==='bound'?sin(min(1,age/.48)*PI):0;
-      if(phase){
+      if(carrier){
         const bank=hold?0:(small?1.22*step(.39,.59,(time-launched)/journey):
           .86*step(.578,.784,(time-launched)/journey));
-        code.molecule(breeze,88,88,size,time,opacity*alpha,phase,small||H<515,hit,bank,second);
+        code.molecule(breeze,88,88,size,time,opacity*alpha,carrier,small||H<515,hit,bank,
+          second&&!(direct&&carrier===2),direct&&carrier===2);
       }else if(second){
         code.antibody(breeze,88,88,size,time,opacity*alpha,hit);
       }else{
@@ -720,7 +781,7 @@
     const hitTest=mode==='flight'&&!hold&&opacity>.22&&alpha>.4;
     if(!drag)factor.hidden=!hitTest;
     if(hitTest&&at&&!drag){
-      const reach=clamp(phase?size*.94:size*2.54,51,141);
+      const reach=clamp(carrier?size*.94:size*2.54,51,141);
       factor.style.transform='translate3d('+(at[0]-42)+'px,'+(at[1]-42)+'px,0) scale('+reach/84+')';
     }
     return age>0&&age<2.04&&alpha>.02?age/2.04:-1;

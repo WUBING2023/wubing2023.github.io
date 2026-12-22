@@ -7,6 +7,79 @@
   const clamp=x=>min(1,max(0,x));
   const smooth=x=>x*x*(3-2*x);
   const alphabet='01ACTGU';
+  const dna=[2,3,4,5],rna=[2,3,6];
+  // In the Roman face the dot is centred at (124.5,566.5) in a 1000-unit
+  // em. Use the actual stem's shoulders and flared foot as a type grid.
+  // The name stays in the document and never changes its line metrics.
+  function emitter(seed,letter){
+    const surface=seed.querySelector('canvas'),c=surface.getContext('2d');
+    let em,diameter,rows,space,layers,scale;
+    function layout(size,dpr){
+      if(em===size&&scale===max(2,dpr))return;
+      em=size;diameter=min(54,max(16,min(21,.219*em),em*.173));
+      seed.style.setProperty('--diameter',diameter+'px');
+      seed.style.setProperty('--stem',em*.58+'px');
+      const w=max(54,Math.ceil(em*.26)),h=Math.ceil(em*.605)+26;
+      scale=max(2,dpr);
+      surface.width=round(w*scale);surface.height=round(h*scale);
+      surface.style.width=w+'px';surface.style.height=h+'px';
+      layers=em>225?3:em>139?2:1;
+      rows=max(4,round(.424*em/min(12,max(7,.047*em))));
+      space=.424*em/rows;
+    }
+    function paint(kind,t,alpha,light,age){
+      if(alpha<.002){
+        if(seed.hasAttribute('data-writing')){
+          seed.removeAttribute('data-writing');letter.style.opacity='';surface.hidden=true;
+        }
+        return;
+      }
+      const symbols=['','01','ACTG'][kind],key=symbols||'silver';
+      if(seed.dataset.writing!==key)seed.dataset.writing=key;
+      if(surface.hidden)surface.hidden=false;
+      // Canvas state may be reset when the browser restores the backing
+      // store. Anchor every pass to the dot, even at the same CSS size.
+      c.setTransform(1,0,0,1,0,0);
+      c.clearRect(0,0,surface.width,surface.height);
+      c.setTransform(scale,0,0,scale,surface.width*.5,26*scale);
+      c.textAlign='center';c.textBaseline='middle';
+      c.fillStyle=light?'#17191a':'#f5f6f0';
+      const opacity=String(round((1-alpha*.92)*1000)/1000);
+      if(letter.style.opacity!==opacity)letter.style.opacity=opacity;
+      const label=kind===1?max(10,diameter*.53):max(8,diameter*.39);
+      c.globalAlpha=alpha;
+      if(symbols){
+        c.font='620 '+label+'px Geist, sans-serif';
+        for(let i=0;i<symbols.length;i++){
+          const x=((i%2)-.5)*label*.74,y=kind===1?0:((i>>1)-.5)*label*.85;
+          c.fillText(symbols[i],x,y);
+        }
+      }else{
+        for(let i=0;i<52;i++){
+          const a=i*2.399963+t*.85,r=.328*diameter*sqrt((i+.5)/52);
+          c.globalAlpha=alpha*(.7+.3*cos(4*t+i));
+          c.beginPath();c.arc(cos(a)*r,sin(a)*r,.025*diameter,0,2*PI);c.fill();
+        }
+      }
+      c.font='580 '+space*1.04+'px Geist, sans-serif';
+      for(let j=0;j<rows;j++){
+        const cols=layers+(j===rows-1?(em<82?1:2):j===0?1:0);
+        for(let i=0;i<cols;i++){
+          const x=(i-(cols-1)/2)*space*.71-(j===0?.24*space:0);
+          const y=em*.141+space*(j+.5)-(j===0?x*.39:0);
+          const z=i+3*j;
+          const front=1-(j+.5)/rows-age*2.4;
+          const shine=Math.exp(-front*front*32);
+          c.globalAlpha=alpha*min(1,.76+.22*cos(6*t+.73*j+i)+.42*shine);
+          if(symbols)c.fillText(symbols[(z+floor(t*2+z*.19))%symbols.length],x,y);
+          else for(let h=0;h<12;h++){
+            c.fillRect(x+space*.32*sin(z+h*7.3),y+space*.48*cos(h*2.2+z+t),1.15,1.15);
+          }
+        }
+      }
+    }
+    return {layout,paint};
+  }
   const fontCache=new Map();
   // Hinted glyphs at the backing resolution, reused at integer positions.
   function typeface(size){
@@ -207,7 +280,6 @@
       const y=1-2*(i+.5)/167,r=sqrt(1-y*y),a=i*2.39996323;
       return [r*cos(a),y,r*sin(a)];
     });
-    const bases=[2,3,6];
     // On the next pass the same three changes are carried by different
     // structures. The Y has a fixed stem and two independently hinged arms.
     let folds;
@@ -325,12 +397,12 @@
         }
         for(let i=0;i<9;i++){
           const u=(i+1.13)/10.26,a=(u-.5)*(PI+breakAt*2),p=loop(u),q=rotate(.077*cos(a),.077*sin(a));
-          type(p[0]+q[0],p[1]+q[1],bases[i%3],.98,true);
+          type(p[0]+q[0],p[1]+q[1],rna[i%3],.98,true);
           bead(p,.014,.89);
         }
       }
     }
-    function molecule(c,cx,cy,diameter,t,alpha,kind,compact,press=0,bank=0,second=false){
+    function molecule(c,cx,cy,diameter,t,alpha,kind,compact,press=0,bank=0,second=false,asDNA=false){
       if(alpha<=.002||diameter<1)return;
       const scale=c.getTransform().a,span=diameter*scale;
       const ox=cx*scale,oy=cy*scale;
@@ -387,6 +459,7 @@
       }else{
         // A single phosphodiester backbone. Alternating bases sit on
         // short stems, while a lifted bend travels from one end to the other.
+        const bases=asDNA?dna:rna;
         const tilt=-.36+.22*sin(1.49*t)+bank,ct=cos(tilt),st=sin(tilt);
         const bend=1+.11*cos(2.42*t);
         function site(u,off=0){
@@ -410,7 +483,7 @@
         for(let i=0;i<18;i++){
           const u=(i+.5)/18,side=i&1?-1:1;
           const q=site(u,side*(.242+.032*sin(.76*i+t)));
-          type(q[0],q[1],bases[(i+1)%3],.105+.062*cos(t*2.23-i*1.14),true);
+          type(q[0],q[1],bases[(i+1)%bases.length],.105+.062*cos(t*2.23-i*1.14),true);
         }
         for(let i=0;i<12;i++){
           const u=i/11,side=i&1?-1:1,base=site(u);
@@ -420,7 +493,7 @@
           c.moveTo(x,y);c.lineTo(.47*x+.53*(ox+span*p[0]),.47*y+.53*(oy+span*p[1]));c.stroke();
           c.beginPath();c.arc(x,y,span*(.012+.004*base[2]),0,2*PI);c.fill();
           const v=i*1.41-t*3.43;
-          type(p[0],p[1],bases[i%3],light+.13*cos(v),base[2]<-.65);
+          type(p[0],p[1],bases[i%bases.length],light+.13*cos(v),base[2]<-.65);
         }
         for(let i=0;i<136;i++){
           const q=site(i/135,.027*sin(i*1.31+t*3)*cos(i*.277-t));
@@ -433,5 +506,5 @@
     }
     return {cell,molecule,pulse,antibody};
   }
-  window.BinWuNotation={make,compositor};
+  window.BinWuNotation={make,compositor,emitter};
 })();

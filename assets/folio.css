@@ -59,13 +59,21 @@ button{appearance:none;cursor:pointer;background:none;padding:0;border:0;text-al
 .brand span{position:relative;overflow:hidden}
 .brand b{font-weight:520;display:block;transition:transform .46s var(--ease)}
 .brand b+b{position:absolute;top:100%;left:0}
-.actions{gap:clamp(22px,2.35vw,52px);letter-spacing:-.028em}
+.actions{gap:clamp(22px,2.35vw,52px);letter-spacing:-.028em;white-space:nowrap}
 .actions .git{gap:2px}
 .git .icon{width:.93em;height:.93em;stroke-width:2}
 #show-index{gap:.63em}
 #show-index i,#show-index i:after{width:17px;height:1px;background:currentColor}
 #show-index i{position:relative;top:-2px}
 #show-index i:after{content:'';position:absolute;left:0;top:5px;transition:width .32s}
+.preferences{position:relative;display:flex;gap:clamp(4px,.55vw,12px);padding-left:clamp(10px,1.5vw,26px);margin-right:-12px}
+.preferences::before{content:'';position:absolute;left:0;top:50%;translate:0 -50%;width:1px;height:1.05em;background:currentColor;opacity:.28}
+.preferences button{display:grid;place-items:center;width:44px;line-height:1}
+#language span{font-size:.94em;letter-spacing:0;position:relative}
+#language span::after{content:'';position:absolute;inset:auto 0 -.38em;height:1px;background:currentColor;transform:scaleX(0);transition:transform .18s var(--ease)}
+#theme .icon{width:clamp(19px,1.28em,23px);height:auto;stroke-width:1.6}
+#theme .sun,#theme .moon{transform-origin:center;transition:transform .24s var(--ease),opacity .16s}
+[data-theme=dark] #theme .moon,[data-theme=light] #theme .sun{opacity:0;transform:rotate(-40deg) scale(.55)}
 .beyond .mast{height:calc(clamp(58px,8.5svh,88px) + env(safe-area-inset-top))}
 .beyond .mast::before{opacity:.98}
 .beyond .brand b{transform:translateY(-100%)}
@@ -86,9 +94,36 @@ button{appearance:none;cursor:pointer;background:none;padding:0;border:0;text-al
 #air{z-index:1}
 #factor,#seed{position:absolute;top:0;left:0;width:52px;height:52px;touch-action:none;pointer-events:auto;cursor:grab;user-select:none}
 #factor{z-index:2;border-radius:50%;width:84px;height:84px}
-#seed:focus-visible{border-radius:50%}
+#seed{cursor:pointer;border-radius:50%;--diameter:24px;--stem:0px;visibility:hidden}
+html[data-renderer] #seed{visibility:inherit}
+/* The hit area follows the stem too. Its centre remains on the dot for
+   keyboard focus, touch drags and the start of the flight path. */
+#seed::after{content:'';position:absolute;inset:50% 26% auto;height:var(--stem)}
+#initial-ink{position:absolute;left:50%;top:50%;pointer-events:none;translate:-50% -26px}
+.seed-ring,#seed::before{position:absolute;top:50%;left:50%;translate:-50% -50%;width:var(--diameter);height:var(--diameter);border-radius:50%;pointer-events:none}
+.seed-ring{border:1px solid color-mix(in srgb,currentColor 48%,transparent);transition:transform .18s var(--ease),opacity .16s}
+.seed-ring::after{content:'';position:absolute;inset:-2px;background:radial-gradient(circle at 50% 1.5px,currentColor 1.13px,transparent 1.95px)}
+#seed:focus-visible{outline:none}
+#seed:focus-visible .seed-ring{outline:2px solid currentColor;outline-offset:2px}
+#seed::before{content:'';border:1px solid currentColor;opacity:0;box-sizing:border-box}
+#seed[data-writing] .seed-ring{transform:scale(1.14);opacity:.86}
+#seed:active .seed-ring{transform:scale(.94);transition-duration:.1s}
 #seed:active,#factor:active{cursor:grabbing}
-#seed:before{content:'';width:65%;height:65%;border:1px solid;border-radius:100%;position:absolute;left:17%;top:17%;opacity:0;transition:opacity .3s,transform .5s var(--ease);transform:scale(.6)}
+@media (prefers-reduced-motion:no-preference){
+  .seed-ring::after{animation:seed-orbit 6s linear infinite}
+  #seed::before{animation:seed-echo 3.8s var(--ease) infinite}
+  @keyframes seed-orbit{to{rotate:1turn}}
+  @keyframes seed-echo{0%,65%,100%{opacity:0}5%{opacity:.46}58%,100%{transform:scale(1.58)}}
+}
+@media(hover:hover) and (pointer:fine){
+  #language:hover span::after{transform:scaleX(1)}
+  #theme:hover .icon{transform:rotate(15deg)}
+  #seed:is(:hover,:focus-visible):not(:active) .seed-ring{transform:scale(1.15);border-color:currentColor}
+}
+@media(prefers-reduced-motion:reduce){
+  #theme .icon,#theme .sun,#theme .moon,#seed .seed-ring,#language span::after{transform:none!important;transition:opacity .16s}
+  #language span::after{display:none}
+}
 :root[data-theme=light] #visual{mix-blend-mode:multiply;filter:invert(1);background:#000}
 .hero,.hero .wrap{height:100svh}
 .hero,.hero .wrap,#work,#work .wrap{position:relative;pointer-events:none}
@@ -315,7 +350,6 @@ html:has(dialog[open]){overflow:hidden}
 .rail-head{font-weight:490}
 .rail-base{border-top:1px solid var(--rule);padding-top:14px;font-size:15px;font-weight:490}
 .rail-base>*{min-height:44px;gap:.4em}
-#theme i{width:1em;height:1em;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 #menu-links a{font:400 clamp(30px,min(5svh,10vw),48px)/1.13 var(--display);letter-spacing:-.04em;min-height:48px;padding:.11em 0 .16em;animation:rise .52s var(--ease) backwards;animation-delay:calc(55ms + var(--i) * 24ms)}
 #menu-links a:lang(zh-CN){font-size:clamp(24px,3svh,38px);letter-spacing:0;min-height:52px}
 #menu-links .icon{width:24px;height:24px;transform:translateX(-18px);opacity:0;transition:transform .42s var(--ease),opacity .36s}
@@ -334,7 +368,6 @@ html:has(dialog[open]){overflow:hidden}
   .in-text:hover,.rail article a:hover{text-decoration-color:currentColor}
   input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.22)}
   #menu-links a:hover .icon{opacity:1;transform:none}
-  #seed:hover:before{opacity:.6;transform:scale(1)}
   summary:hover>.icon{transform:rotate(90deg)}
   details[open] summary:hover>.icon{transform:rotate(135deg)}
   #send:hover path{stroke-width:1.85}
@@ -480,7 +513,7 @@ body:has(#notebook[open]){overflow:hidden}
 }
 @media(max-width:1120px) and (orientation:portrait),(max-width:700px) and (min-height:520px),(max-width:530px){
   :root{--gut:max(6vw,env(safe-area-inset-left));--nav:clamp(64px,9.1svh,106px);--edge:2.8svh;--body:clamp(16px,4.3vw,20px)}
-  .actions{gap:5.2vw;letter-spacing:-.025em}
+  .actions{gap:clamp(15px,4vw,32px);letter-spacing:-.025em}
   .actions .git{display:none}
   .mast{font-size:clamp(14px,3.55vw,18px)}
   .beyond .mast{height:calc(58px + env(safe-area-inset-top))}
@@ -548,6 +581,15 @@ body:has(#notebook[open]){overflow:hidden}
 
   .rail{gap:18px}
 }
+@media(max-width:460px){
+  .actions{gap:0}
+  .actions .more-bio,#show-index{justify-content:center;min-width:44px}
+  #show-index{gap:0}
+  #show-index span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #show-index i,#show-index i:after{width:17px}
+  .preferences{gap:0;padding-left:4px}
+  .brand{gap:.5em;white-space:nowrap}
+}
 @media (max-width:370px){
   :root{--gut:5.5vw}
   .mast{font-size:13px}
@@ -560,6 +602,12 @@ body:has(#notebook[open]){overflow:hidden}
   .parameters strong{font-size:22px}
   .socials,.socials .external,.legal,.legal .external{font-size:13px}
   .thesis{font-size:4.6vw}
+}
+@media(max-width:350px){
+  .mast{padding-inline:max(3vw,env(safe-area-inset-left)) max(5vw,env(safe-area-inset-right))}
+  .brand{gap:.35em}
+  .preferences{padding-left:0}
+  .preferences::before{display:none}
 }
 @media(max-width:700px) and (max-height:519px) and (orientation:landscape){
   :root{--gut:4.6vw}
@@ -612,10 +660,7 @@ body:has(#notebook[open]){overflow:hidden}
   #work h2{font-size:min(9.2vw,37px);margin-bottom:.46em}
   #calculation{font-size:15px}
 }
-:root[data-signal=approaching] #letter{animation:trace-in 1.5s var(--ease)}
 :root[data-signal=crossing] .thesis em{animation:trace-in 2.1s var(--ease)}
-:root[data-signal=approaching] #seed::before{animation:ripplet 1.12s var(--ease)}
-@keyframes ripplet{0%{opacity:0;transform:scale(.34)}15%{opacity:.6}100%{opacity:0;transform:scale(1.67)}}
 @keyframes trace-in{0%,100%{text-shadow:none}22%{text-shadow:0 0 .22em color-mix(in srgb,currentColor 38%,transparent)}}
 #cell-evaluation{display:grid;align-items:center}
 #cell-evaluation>div{grid-area:1/1}

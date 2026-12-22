@@ -29,8 +29,11 @@
   const refresh=()=>document.dispatchEvent(new Event('folioresize'));
   function modeName(){
     const dark=root.dataset.theme==='dark';
-    $('#theme span').textContent=dark?choose('Light','浅色'):choose('Dark','深色');
-    label($('#theme'),dark?choose('Use light mode','切换浅色'):choose('Use dark mode','切换深色'));
+    const theme=$('#theme');
+    theme.title=dark?choose('Use light mode','切换到浅色模式'):choose('Use dark mode','切换到深色模式');
+    label(theme,theme.title);
+    $('#language').title=choose('Switch to Chinese','切换到英文');
+    $('#language span').lang=choose('zh-CN','en');
     $('meta[name=theme-color]').content=dark?'#030405':'#efefea';
   }
   function reword(){
