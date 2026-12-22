@@ -81,24 +81,29 @@
     return {layout,paint};
   }
   const fontCache=new Map();
-  // Hinted glyphs at the backing resolution, reused at integer positions.
+  // Rasterize the alphabet together, once at each backing resolution.
+  // Both renderers read the same strip, including the moving signal.
   function typeface(size){
     if(fontCache.has(size))return fontCache.get(size);
     const tile=Math.ceil(size*1.2);
-    const faces=Array.from(alphabet,letter=>{
-      const el=document.createElement('canvas');
-      el.width=el.height=tile;
-      const c=el.getContext('2d');
-      c.font=(size<16?590:520)+' '+size+'px Geist, sans-serif';
-      c.fillStyle='rgb(244,248,255)';
+    const faces=document.createElement('canvas');
+    faces.width=tile*alphabet.length;faces.height=tile;
+    const c=faces.getContext('2d',{willReadFrequently:true});
+    c.font=(size<16?590:520)+' '+size+'px Geist, sans-serif';
+    c.fillStyle='rgb(244,248,255)';
+    for(let i=0;i<alphabet.length;i++){
+      const letter=alphabet[i];
       const m=c.measureText(letter);
-      c.fillText(letter,(tile+m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5,
+      c.fillText(letter,tile*i+(tile+m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5,
         (tile+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*.5);
-      return el;
-    });
+    }
     if(fontCache.size>12)fontCache.delete(fontCache.keys().next().value);
     fontCache.set(size,faces);
     return faces;
+  }
+  function stamp(c,faces,index,x,y){
+    const s=faces.height;
+    c.drawImage(faces,index*s,0,s,s,round(x-s*.5),round(y-s*.5),s,s);
   }
   function field(cols,rows){
     const n=cols*rows,light=new Float32Array(n),prev=new Float32Array(n);
@@ -148,7 +153,6 @@
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
     const extent=gl.getUniformLocation(prog,'extent');
     const letters=gl.createTexture(),buffer=gl.createBuffer();
-    const atlas=document.createElement('canvas');
     let size=0;
     const stream=new Float32Array(132*93*4);
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -157,16 +161,13 @@
     function paint(faces,count){
       gl.useProgram(prog);
       gl.bindTexture(gl.TEXTURE_2D,letters);
-      if(size!==faces[0].width){
-        size=faces[0].width;
-        atlas.width=size*7;atlas.height=size;
-        const ctx=atlas.getContext('2d');
-        faces.forEach((face,i)=>ctx.drawImage(face,size*i,0));
+      if(size!==faces.height){
+        size=faces.height;
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,faces);
         gl.uniform1f(extent,size);
       }
       gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -227,7 +228,7 @@
       const {light,seed,prev,offset,last}=plane;
       project(plane,t,look);
       const w=width/cols,h=width/rows;
-      const faces=typeface(round(h*.95)),half=faces[0].width*.5;
+      const faces=typeface(round(h*.95)),half=faces.height*.5;
       const damper=last<0||t-last>.12?1:1-Math.exp(-32*(t-last));
       plane.last=t;
       const wave=from!==to && radius<1.24;
@@ -268,7 +269,7 @@
             marks[count++]=(half+round(x-half))/width;marks[count++]=(half+round(y-half))/width;
             marks[count++]=index;marks[count++]=power;
           }else{
-            c.globalAlpha=power;c.drawImage(faces[index],round(x-half),round(y-half));
+            c.globalAlpha=power;stamp(c,faces,index,x,y);
           }
         }
       }
@@ -409,9 +410,8 @@
       const em=max(4,round(span*(kind===1?(compact?.107:.092):(compact?.128:.113))));
       const faces=typeface(em),small=typeface(max(4,round(.72*em)));
       function type(x,y,id,light,far){
-        const tile=(far?small:faces)[id];
         c.globalAlpha=alpha*clamp(light);
-        c.drawImage(tile,round(ox+span*x-tile.width/2),round(oy+span*y-tile.height/2));
+        stamp(c,far?small:faces,id,ox+span*x,oy+span*y);
       }
       c.save();c.setTransform(1,0,0,1,0,0);
       c.strokeStyle=c.fillStyle='#f4f7fb';
