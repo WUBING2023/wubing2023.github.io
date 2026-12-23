@@ -10,7 +10,7 @@
   <title>Bin Wu · AI for Science</title>
   <meta name="description" content="Bin Wu works on AI for Science, with a focus on gene regulation, virtual cells and treatment response.">
   <meta property="og:title" content="Bin Wu · AI for Science">
-  <meta property="og:description" content="I’m looking for a mathematical language to describe how life changes. I study how cells respond to changes in gene activity and to drugs.">
+  <meta property="og:description" content="What is the simplest mathematical description of a cell that still predicts how it responds to a drug? I build models of cellular responses and study tumor RNA.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wubing2023.github.io/">
   <meta property="og:image" content="https://wubing2023.github.io/assets/social-preview.jpg">
@@ -25,11 +25,11 @@
       if(localStorage.getItem('bw:lab-theme')==='light') document.documentElement.dataset.theme='light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/folio.css?v=6662e1ab">
+  <link rel="stylesheet" href="assets/folio.css?v=ed95427e">
   <link rel="stylesheet" href="assets/honors.css">
   <script defer src="assets/network.js"></script>
   <script defer src="assets/folio.js?v=9e7e526a"></script>
-  <script defer src="assets/evidence.js"></script>
+  <script defer src="assets/evidence.js?v=128dcd6b"></script>
   <script defer src="assets/specimens.js"></script>
   <script defer src="assets/volumes.js"></script>
   <script defer src="assets/notation.js?v=cf98888d"></script>
@@ -93,7 +93,8 @@
         <a href="#work"><span data-zh="研究方向">Research</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
         <a href="#cells"><span data-zh="虚拟细胞">Virtual cells</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
         <a href="#genes"><span data-zh="基因扰动">Gene perturbation</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
-        <a href="#disease"><span data-zh="疾病模型">Disease models</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#disease"><span data-zh="免疫治疗">Immunotherapy</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
+        <a href="#data"><span data-zh="数据治理">Data quality</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
         <a href="#projects"><span data-zh="项目">Projects</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
         <a href="#open-source"><span data-zh="开源">Open source</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
         <a href="#about"><span data-zh="经历">Experience</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></a>
@@ -111,7 +112,7 @@
       <article>
         <h2 id="bio-title" lang="en">Bin Wu</h2>
             <p><span data-zh="我在吉林大学读人工智能，也是 ">I study AI at Jilin University. I’m co-founder and CTO of </span><a href="#projects">VERA-AI</a><span data-zh=" 的联合创始人兼 CTO，带队开发虚拟细胞模型和医疗科研软件。">, where I lead development of virtual cell models and software for clinical research.</span></p>
-            <p data-zh="我想找到一种数学语言，写清生命如何变化。我用虚拟细胞研究基因和药物如何影响细胞，也研究治疗前的肿瘤基因表达与免疫治疗应答有什么关系。">I’m looking for a mathematical language to describe how life changes. I model how cells respond to genetic changes and drugs. I also study what a tumor’s gene expression before treatment can tell us about the response to immunotherapy.</p>
+            <p data-zh="我想用数学描述生命系统的变化。同一种药作用于两种细胞，反应却可能截然不同。给药前，我们至少要测量什么，才能预测这种差异？">I’m looking for a mathematical language for how living systems change. If two cells respond differently to the same drug, what do we need to measure before treatment to predict that difference?</p>
             <p><span data-zh="我发起并开发了 ">I created </span><a href="#open-source">PaperSpine</a><span data-zh="，一款面向 AI for Science 的开源科研 Skill。它帮助研究者设计研究方案、分析数据并验证结果。">, an open-source AI for Science Skill that helps researchers design studies, analyze data and validate their findings.</span></p>
       </article>
       <div class="rail-base">
@@ -149,7 +150,7 @@
               <span class="seed-ring" aria-hidden="true"></span>
               <canvas id="initial-ink" aria-hidden="true"></canvas>
             </button>
-            <p class="thesis"><span data-zh="我想找到一种数学语言，">I’m looking for a mathematical language</span><br><span data-zh="写清">to describe </span><em data-zh="生命如何变化。">how life changes.</em></p>
+            <p class="thesis"><span data-zh="要预测细胞对药物的反应，">What’s the simplest model that can</span><br><span data-zh="模型可以">predict </span><em data-zh="多简单？">a cell’s response to a drug?</em></p>
           </div>
           <div class="hero-base">
             <a class="next" href="#work"><i><svg class="icon" aria-hidden="true"><use href="#down"/></svg></i><span data-zh="研究方向">Explore research</span></a>
@@ -228,14 +229,14 @@
         </div>
       <article id="cells" class="study" aria-labelledby="cells-title">
         <div class="wrap">
-          <div class="study-head"><h2 id="cells-title" data-zh="虚拟细胞">Virtual cells</h2><span>VERA-Cell</span></div>
+          <div class="study-head"><h2 id="cells-title" data-zh="虚拟细胞">Virtual cells</h2><span><a class="release-link" href="https://github.com/WUBING2023/VERA-Cell" target="_blank" rel="noopener noreferrer">VERA-Cell<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></span></div>
           <div class="volume-slot" aria-hidden="true"></div>
           <div class="spread">
             <div class="report">
               <h3 data-zh="我们在 32 项任务中有 18 项领先。">Our model led on 18 of 32 tasks.</h3>
-              <p data-zh="我带队开发了 VERA-Cell，用细胞的初始状态和一次干预，预测各个基因的表达变化。我们分别测试了药物、基因和细胞因子三类干预。">I led the development of VERA-Cell. We used a cell’s initial state to predict how gene expression would change after a drug, a genetic change or a cytokine signal.</p>
-              <p data-zh="在本地复现对照时，我们为 VERA-Cell 和 CellGemma 匹配了 1,073 个条件的对照样本。32 项任务等权计算，VERA-Cell 的平均 Pearson Δ 高出 0.0431。">We matched controls across 1,073 conditions in a local comparison with CellGemma. Giving each task equal weight, VERA-Cell’s mean Pearson Δ was 0.0431 higher.</p>
-              <button class="inspect-cell text-link" type="button" aria-pressed="false" aria-controls="cell-evaluation"><span data-zh="比较两组均值">Compare the means</span><span data-zh="回看任务数" hidden>Show task counts</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+              <p data-zh="我带队开发了 VERA-Cell。给定一群细胞的初始状态和一次干预，我们预测哪些基因的表达会上升，哪些会下降。">I led the team that built VERA-Cell. Given a cell population’s starting state and a perturbation, our model predicts which genes will become more or less active.</p>
+              <p data-zh="我们在本地与 CellGemma E4B 对比，为 1,073 个条件匹配了对照样本。VERA-Cell 在 14 项药物任务中领先 11 项，在 8 项遗传任务中领先 1 项。这些数据也曾用于研发。">We matched controls across 1,073 conditions in a local comparison with CellGemma E4B. VERA-Cell led on 11 of 14 drug tasks and one of eight genetic tasks. We used these data during development.</p>
+              <div class="result-actions"><button class="inspect-cell text-link" type="button" aria-pressed="false" aria-controls="cell-evaluation"><span data-zh="比较两组均值">Compare the means</span><span data-zh="回看任务数" hidden>Show task counts</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button><a class="external" href="https://github.com/WUBING2023/VERA-Cell#local-h-results" target="_blank" rel="noopener noreferrer"><span data-zh="评测与代码">Results &amp; code</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
             </div>
             <figure id="cell-evaluation" aria-live="polite">
               <div class="tasks">
@@ -299,27 +300,63 @@
       </div>
       <article id="disease" class="study" aria-labelledby="disease-title">
         <div class="wrap">
-          <div class="study-head"><h2 id="disease-title" data-zh="疾病模型">Disease models</h2><span>VERA-Patient</span></div>
+          <div class="study-head"><h2 id="disease-title" data-zh="免疫治疗">Immunotherapy</h2><span><a class="release-link" href="https://github.com/WUBING2023/VERA-Patient" target="_blank" rel="noopener noreferrer">VERA-Patient<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></span></div>
           <div class="spread">
             <div class="report">
               <h3 data-zh="治疗前的肿瘤 RNA，能告诉我们什么？">What can a tumor’s RNA tell us before treatment?</h3>
-              <p data-zh="我们回顾了 15 项公开研究的 957 份样本。VERA-Patient 根据治疗前的肿瘤 RNA 和癌种，在每项研究内分别排序，取前五分之一。选出的 198 份样本里，有 113 份来自对免疫治疗有应答的患者。">We revisited 957 samples from 15 public studies. Using pretreatment tumor RNA and cancer type, VERA-Patient ranked samples within each study. Of the 198 in the top fifth, 113 came from people who responded to immunotherapy.</p>
-              <p data-zh="这个比例提高了，但 295 份应答样本中还有 182 份未入选。结果尚需独立验证，不能用于临床决策。">The response rate was higher in that subset, but it left out 182 of the 295 samples from responders. This retrospective analysis needs independent validation and cannot guide treatment decisions.</p>
-              <button class="inspect-disease text-link" type="button" aria-pressed="false" aria-controls="patient-figure"><span data-zh="分开看入选和其余样本">Separate the top fifth</span><span data-zh="回看全部样本" hidden>Show all samples</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+              <p data-zh="我们回顾了 15 个队列的 957 条记录，按免疫治疗应答评分在各队列内排序，取前五分之一，共 198 个名额。仅用治疗前肿瘤 RNA 和癌种，选出了 114 名应答者。加入已有的临床指标后，选出了 123 名。">We ranked 957 records within 15 cohorts by predicted response to immunotherapy. Taking the top fifth from each cohort gave us 198 records. With tumor RNA and cancer type alone we found 114 responders. Adding available clinical measurements raised that count to 123.</p>
+              <p data-zh="这些队列参与过模型开发。结果仍需独立验证，不能用于临床决策。">We used these cohorts during development. The results need independent validation and cannot guide treatment.</p>
+              <div class="result-actions"><button class="inspect-disease text-link" type="button" aria-pressed="false" aria-controls="patient-figure"><span data-zh="分开看入选和其余样本">Separate the top fifth</span><span data-zh="回看全部样本" hidden>Show all samples</span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button><a class="external" href="https://github.com/WUBING2023/VERA-Patient#what-changed-in-the-top-fifth" target="_blank" rel="noopener noreferrer"><span data-zh="队列与代码">Cohorts &amp; code</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
             </div>
-            <figure id="patient-figure" aria-live="polite" aria-atomic="true">
+            <figure id="patient-figure">
+              <div class="input-choice" role="group" aria-label="Model inputs" data-label="模型输入">
+                <button type="button" data-case="rna" aria-pressed="false" data-zh="RNA 与癌种">RNA &amp; cancer type</button>
+                <button type="button" data-case="clinical" aria-pressed="true" data-zh="再加临床指标">+ Clinical data</button>
+              </div>
               <div class="constellation">
                 <button class="sample-toggle" type="button" aria-label="Separate the top fifth" data-label="分开看前五分之一和其余样本" aria-pressed="false">
                   <canvas id="patients" aria-hidden="true" width="1200" height="770"></canvas>
                 </button>
                 <div class="patient-count"><b>30.8%</b><span>All samples</span></div>
-                <div class="other-count" aria-hidden="true"><b>24.0%</b><span data-zh="其余样本">Remaining</span></div>
+                <div class="other-count" aria-hidden="true"><b>22.7%</b><span data-zh="其余样本">Remaining</span></div>
               </div>
-              <div class="sample-key"><i aria-hidden="true"></i><span data-zh="每个深色圆点代表一份应答样本">Each dark dot is a sample from a responder</span></div>
+              <div class="sample-key"><i aria-hidden="true"></i><span data-zh="每个深色圆点代表一条应答记录">Each dark dot represents one response</span></div>
               <figcaption><span data-zh="全部样本中应答的样本">Responders in all samples</span><b>295 / 957</b></figcaption>
-              <div class="unselected" aria-hidden="true"><span data-zh="其余样本中应答的样本">Responders in the rest</span><b>182 / 759</b></div>
+              <div class="unselected" aria-hidden="true"><span data-zh="其余样本中应答的样本">Responders in the rest</span><b>172 / 759</b></div>
+              <div class="match-count" role="status" aria-atomic="true"></div>
             </figure>
           </div>
+        </div>
+      </article>
+      <article id="data" class="study" aria-labelledby="data-title">
+        <div class="wrap">
+          <div class="study-head"><h2 id="data-title" data-zh="数据治理">Data quality</h2><span><a class="release-link" href="https://github.com/WUBING2023/VERA-DATA" target="_blank" rel="noopener noreferrer">VERA-DATA<svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></span></div>
+          <div class="spread">
+            <div class="report">
+              <h3 data-zh="两次检验、两次随访，算几次就诊？">Two tests and two follow-ups. How many visits?</h3>
+              <p data-zh="如果四条记录都属于同一次就诊，直接连接检验表和随访表就会得到四行。统计就诊次数时，我只想把它算一次。">If all four records belong to a single visit, joining the two tables gives four rows. I want that visit to count once.</p>
+              <p data-zh="在 VERA-DATA 的合成示例中，我们先按就诊号分别汇总两张表，再与门诊登记核对。东院区的 282 次就诊中，有 91 次既有检验又有随访。点选数字，核对其他三组的就诊次数。">In our VERA-DATA example, we group each table by visit before matching it to the register. Of 282 synthetic visits at one campus, 91 had both a test and a follow-up. Select a count to check the other groups.</p>
+              <div class="result-actions"><a class="external" href="https://github.com/WUBING2023/VERA-DATA#quick-start" target="_blank" rel="noopener noreferrer"><span data-zh="试用示例">Try the example</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><a class="external" href="https://github.com/WUBING2023/VERA-DATA/releases/latest" target="_blank" rel="noopener noreferrer"><span data-zh="下载">Download</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
+            </div>
+            <figure id="visit-figure">
+              <table class="visit-grid">
+                <caption><span data-zh="东院区 · 合成就诊记录">East campus · Synthetic visits</span><b>n = 282</b></caption>
+                <thead><tr><td></td><th scope="col" data-zh="有随访">Follow-up</th><th scope="col" data-zh="无随访">No follow-up</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" data-zh="有检验">Lab test</th>
+                    <td><button type="button" aria-pressed="true" data-en="Both a lab test and a follow-up" data-cn="检验和随访都有">91</button></td>
+                    <td><button type="button" aria-pressed="false" data-en="Lab test only" data-cn="只有检验记录">85</button></td>
+                  </tr>
+                  <tr><th scope="row" data-zh="无检验">No lab test</th>
+                    <td><button type="button" aria-pressed="false" data-en="Follow-up only" data-cn="只有随访记录">56</button></td>
+                    <td><button type="button" aria-pressed="false" data-en="Neither a lab test nor a follow-up" data-cn="检验和随访都没有">50</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption role="status" aria-atomic="true"><span>Both a lab test and a follow-up</span><b>91 / 282</b></figcaption>
+            </figure>
+          </div>
+          <div class="release-terms"><span data-zh="VERA-Cell、VERA-Patient 与 VERA-DATA 的源码许可为 ">The source code for VERA-Cell, VERA-Patient and VERA-DATA uses </span><a target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/VERA-DATA/blob/main/LICENSE">MIT + NO CLAUDE 1.0</a><span data-zh="。你可以复核 Cell 的评测结果、复算 Patient 的队列统计，或用合成数据运行 DATA。Cell 和 Patient 的训练权重暂未公开。">. Check the Cell benchmarks, recalculate the Patient cohort totals, or run DATA on synthetic visits. Trained weights for Cell and Patient are not public.</span></div>
         </div>
       </article>
     </div>
@@ -403,7 +440,7 @@
           </div>
           <div class="entries">
           <details open>
-            <summary><div class="entry-title"><b><span data-zh="PaperSpine">PaperSpine</span></b><span class="year">★ 6,424</span></div><div class="role" data-zh="AI for Science 开源 Skill · 发起人兼核心开发者">AI for Science Skill · Creator &amp; lead developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <summary><div class="entry-title"><b><span data-zh="PaperSpine">PaperSpine</span></b><span class="year">★ 6,662</span></div><div class="role" data-zh="AI for Science 开源 Skill · 发起人兼核心开发者">AI for Science Skill · Creator &amp; lead developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
             <div class="story"><p data-zh="我负责 PaperSpine 的架构设计和核心开发。研究者可以用它制定研究方案、分析数据，检验结论在不同假设下是否仍然成立。在一项大西洋气旋研究中，PaperSpine 基于 NOAA 的 42 个风暴季观测数据，比较了起始条件相近的气旋在 24 小时内的增强幅度。">I designed and built PaperSpine to help researchers plan studies, analyze data and test whether their findings hold under different assumptions. In one study, PaperSpine used 42 seasons of NOAA data to compare how much Atlantic storms intensified over 24 hours under similar starting conditions.</p>
             <div class="research-links">
               <a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/PaperSpine#research-cases"><span data-zh="研究案例与代码">Research cases &amp; code</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
@@ -448,7 +485,7 @@
             </div>
           </details>
           <details>
-            <summary><div class="entry-title"><b><span data-zh="ExamPass Assistant">ExamPass Assistant</span></b><span class="year">★ 816</span></div><div class="role" data-zh="独立开发">Independent developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <summary><div class="entry-title"><b><span data-zh="ExamPass Assistant">ExamPass Assistant</span></b><span class="year">★ 832</span></div><div class="role" data-zh="独立开发">Independent developer</div><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
             <div class="story"><p data-zh="我开发了 ExamPass，把 PPT、Word 和 PDF 讲义整理成章节笔记与交互自测题，做题时可以直接对照原页。">I built ExamPass to turn slides, Word files and PDFs into chapter notes and practice questions. Every answer can be checked against the original page.</p>
             <a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/WUBING2023/ExamPass-Assistant"><span data-zh="查看 ExamPass">View ExamPass</span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
           </details>

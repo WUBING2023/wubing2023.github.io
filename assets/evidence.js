@@ -96,8 +96,11 @@
   // splits. All four counts are sufficient to reconstruct both views.
   const paper=$('#patient-figure'),matrix=$('#patients'),ctx=matrix.getContext('2d');
   const separate=$('.inspect-disease'),focus=$('.patient-count'),remaining=$('.other-count');
-  const allN=957,hit=295,top=198,topHit=113;
-  const rest=allN-top,restHit=hit-topHit;
+  // VERA-Patient v1.0.0, results/studies.csv, summed by model and condition.
+  const cohorts={clinical:{selected:123,pft:118},rna:{selected:114,pft:113}};
+  const choices=all('#patient-figure [data-case]');
+  const allN=957,hit=295,top=198,rest=allN-top;
+  let inputs='clinical',topHit=cohorts[inputs].selected,restHit=hit-topHit;
   const ratio=(a,b)=>(100*a/b).toFixed(1)+'%';
   let subset=false,amount=0,shown=0,visible=false,tick=0,last=0;
   function field(n,cx,cy,inside,outside){
@@ -116,18 +119,22 @@
   // Within each response class, assign the left-most samples to the
   // smaller group. Limit line crossings by preserving vertical order.
   const samples=[];
-  for(const responder of [true,false]){
-    const source=responder?whole.slice(0,hit):whole.slice(hit);
-    source.sort((a,b)=>a.x-b.x);
-    for(let group=0;group<2;group++){
-      const end=group?restHit:topHit;
-      const dest=responder?parts[group].slice(0,end):parts[group].slice(end);
-      const start=source.splice(0,dest.length);
-      const fromTop=(a,b)=>a.y-b.y;
-      start.sort(fromTop);dest.sort(fromTop);
-      for(let i=0;i<start.length;i++)samples.push({a:start[i],b:dest[i],responder,group});
+  function rebuild(){
+    samples.length=0;
+    for(const responder of [true,false]){
+      const source=responder?whole.slice(0,hit):whole.slice(hit);
+      source.sort((a,b)=>a.x-b.x);
+      for(let group=0;group<2;group++){
+        const end=group?restHit:topHit;
+        const dest=responder?parts[group].slice(0,end):parts[group].slice(end);
+        const start=source.splice(0,dest.length);
+        const fromTop=(a,b)=>a.y-b.y;
+        start.sort(fromTop);dest.sort(fromTop);
+        for(let i=0;i<start.length;i++)samples.push({a:start[i],b:dest[i],responder,group});
+      }
     }
   }
+  rebuild();
   function render(){
     // The readout belongs to a settled group. Hide the old count before
     // its dots separate; never let labels and moving samples obscure each other.
@@ -177,6 +184,9 @@
     paper.querySelector('.unselected span').textContent=E('Responders in the rest','其余样本中应答的样本');
     paper.querySelector('.unselected b').textContent=restHit+' / '+rest;
     paper.classList.toggle('split',subset);
+    const which=inputs==='clinical'?E('With clinical data','加入可用临床指标'):E('RNA and cancer type','仅用 RNA 与癌种');
+    paper.querySelector('.match-count').textContent=which+' · '+E('Top fifth','前五分之一')+
+      ' · VERA-Patient '+topHit+'/'+top+' · '+E('Local COMPASS PFT','本地重训 COMPASS PFT')+' '+cohorts[inputs].pft+'/'+top;
     const hitArea=$('.sample-toggle');
     press(hitArea,subset);
     hitArea.setAttribute('aria-label',subset?E('Show all samples','回看全部样本'):E('Separate the top fifth','分开看前五分之一和其余样本'));
@@ -185,7 +195,39 @@
     subset=toggle(e.currentTarget);label();animate();fit(e.currentTarget);
   });
   $('.sample-toggle').addEventListener('click',()=>separate.click());
-  document.addEventListener('languagechange',label);
+  for(const button of choices)button.addEventListener('click',()=>{
+    inputs=button.dataset.case;
+    for(const b of choices)press(b,b===button);
+    topHit=cohorts[inputs].selected;
+    restHit=hit-topHit;
+    rebuild();
+    if(!subset)subset=toggle(separate);
+    label();animate();
+  });
+  const options=all('.visit-grid button'),caption=$('#visit-figure figcaption');
+  const total=options.reduce((n,b)=>n+Number(b.textContent),0);
+  function describeVisit(){
+    const active=options.find(b=>b.getAttribute('aria-pressed')==='true');
+    caption.querySelector('span').textContent=E(active.dataset.en,active.dataset.cn);
+    caption.querySelector('b').textContent=active.textContent+' / '+total;
+  }
+  options.forEach(button=>{
+    const count=Number(button.textContent);
+    const dots=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    dots.setAttribute('viewBox','0 0 88 72');
+    dots.setAttribute('aria-hidden','true');
+    for(let i=0;i<count;i++){
+      const dot=document.createElementNS(dots.namespaceURI,'circle');
+      dot.setAttribute('cx',4+8*(i%11));dot.setAttribute('cy',4+8*Math.floor(i/11));
+      dot.setAttribute('r',2.16);dots.appendChild(dot);
+    }
+    button.appendChild(dots);
+    button.addEventListener('click',()=>{
+      options.forEach(b=>press(b,b===button));describeVisit();
+    });
+  });
+  describeVisit();
+  document.addEventListener('languagechange',()=>{label();describeVisit()});
   label();
   new IntersectionObserver(entries=>{
     visible=entries.at(-1).isIntersecting;
